@@ -6,10 +6,9 @@ export const categories = [
         id: 101,
         name: "Robinson R44 Raven II",
         images: [
-          "/image/novos/n_r44ravenii2018_1.jpg",
-          "/image/novos/n_r44ravenii2018_2.jpg",
-          "/image/novos/n_r44ravenii2018_3.jpg",
-          "/image/novos/n_r44ravenii2018_4.jpg",
+          "/image/novos2/f_r44_raven_ii_2018_ext.jpg",
+          "/image/novos2/f_r44_raven_ii_2018_pan.jpg",
+          "/image/novos2/f_r44_raven_ii_2018_int.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -99,10 +98,9 @@ export const categories = [
         id: 102,
         name: "Aero Bravo 700",
         images: [
-          "/image/novos/n_aerobravo7002006_1.jpg",
-          "/image/novos/n_aerobravo7002006_2.jpg",
-          "/image/novos/n_aerobravo7002006_3.jpg",
-          "/image/novos/n_aerobravo7002006_4.jpg",
+          "/image/novos2/f_aero_bravo_700_2006_ext.jpg",
+          "/image/novos2/f_aero_bravo_700_2006_pan.jpg",
+          "/image/novos2/f_aero_bravo_700_2006_int.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -124,10 +122,9 @@ export const categories = [
         id: 103,
         name: "Amazon",
         images: [
-          "/image/novos/n_amazon2015_1.jpg",
-          "/image/novos/n_amazon2015_2.jpg",
-          "/image/novos/n_amazon2015_3.jpg",
-          "/image/novos/n_amazon2015_4.jpg",
+          "/image/novos2/f_amazon_2015_ext.jpg",
+          "/image/novos2/f_amazon_2015_pan.jpg",
+          "/image/novos2/f_amazon_2015_int.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -152,10 +149,9 @@ export const categories = [
         id: 104,
         name: "Experimental (estrutura)",
         images: [
-          "/image/novos/n_experimental2013_1.jpg",
-          "/image/novos/n_experimental2013_2.jpg",
-          "/image/novos/n_experimental2013_3.jpg",
-          "/image/novos/n_experimental2013_4.jpg",
+          "/image/novos2/f_experimental_2013_ext.jpg",
+          "/image/novos2/f_experimental_2013_pan.jpg",
+          "/image/novos2/f_experimental_2013_int.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -176,10 +172,9 @@ export const categories = [
         id: 105,
         name: "Flyer RV-7",
         images: [
-          "/image/novos/n_flyerrv72013_1.jpg",
-          "/image/novos/n_flyerrv72013_2.jpg",
-          "/image/novos/n_flyerrv72013_3.jpg",
-          "/image/novos/n_flyerrv72013_4.jpg",
+          "/image/novos2/f_flyer_rv7_2013_ext.jpg",
+          "/image/novos2/f_flyer_rv7_2013_pan.jpg",
+          "/image/novos2/f_flyer_rv7_2013_int.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -205,9 +200,8 @@ export const categories = [
         id: 106,
         name: "Flyer RV-7A",
         images: [
-          "/image/novos/n_flyerrv7a2008_1.jpg",
-          "/image/novos/n_flyerrv7a2008_2.jpg",
-          "/image/novos/n_flyerrv7a2008_3.jpg",
+          "/image/novos2/f_flyer_rv7a_2008_ext.jpg",
+          "/image/novos2/f_flyer_rv7a_2008_pan.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -226,10 +220,9 @@ export const categories = [
         id: 107,
         name: "Impaer Excel",
         images: [
-          "/image/novos/n_impaerexcel2010_1.jpg",
-          "/image/novos/n_impaerexcel2010_2.jpg",
-          "/image/novos/n_impaerexcel2010_3.jpg",
-          "/image/novos/n_impaerexcel2010_4.jpg",
+          "/image/novos2/f_impaer_excel_2010_ext.jpg",
+          "/image/novos2/f_impaer_excel_2010_pan.jpg",
+          "/image/novos2/f_impaer_excel_2010_int.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -253,10 +246,9 @@ export const categories = [
         id: 108,
         name: "Kit Fox II",
         images: [
-          "/image/novos/n_kitfoxii1993_1.jpg",
-          "/image/novos/n_kitfoxii1993_2.jpg",
-          "/image/novos/n_kitfoxii1993_3.jpg",
-          "/image/novos/n_kitfoxii1993_4.jpg",
+          "/image/novos2/f_kit_fox_ii_1993_ext.jpg",
+          "/image/novos2/f_kit_fox_ii_1993_pan.jpg",
+          "/image/novos2/f_kit_fox_ii_1993_int.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -276,10 +268,9 @@ export const categories = [
         id: 109,
         name: "KolbFlyer SS",
         images: [
-          "/image/novos/n_kolbflyerss2013_1.jpg",
-          "/image/novos/n_kolbflyerss2013_2.jpg",
-          "/image/novos/n_kolbflyerss2013_3.jpg",
-          "/image/novos/n_kolbflyerss2013_4.jpg",
+          "/image/novos2/f_kolbflyer_ss_2013_ext.jpg",
+          "/image/novos2/f_kolbflyer_ss_2013_pan.jpg",
+          "/image/novos2/f_kolbflyer_ss_2013_int.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -299,10 +290,7 @@ export const categories = [
         id: 110,
         name: "New Conquest 2015 · Full G3X",
         images: [
-          "/image/novos/n_newconquest2015fabio_1.jpg",
-          "/image/novos/n_newconquest2015fabio_2.jpg",
-          "/image/novos/n_newconquest2015fabio_3.jpg",
-          "/image/novos/n_newconquest2015fabio_4.jpg",
+          "/image/novos2/f_new_conquest_2015_fabio_ext.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -336,10 +324,8 @@ export const categories = [
         id: 111,
         name: "New Conquest 2015 · G3X",
         images: [
-          "/image/novos/n_newconquest2015_1.jpg",
-          "/image/novos/n_newconquest2015_2.jpg",
-          "/image/novos/n_newconquest2015_3.jpg",
-          "/image/novos/n_newconquest2015_4.jpg",
+          "/image/novos2/f_new_conquest_2015_ext.jpg",
+          "/image/novos2/f_new_conquest_2015_pan.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -365,10 +351,9 @@ export const categories = [
         id: 112,
         name: "Patriot",
         images: [
-          "/image/novos/n_patriot2011_1.jpg",
-          "/image/novos/n_patriot2011_2.jpg",
-          "/image/novos/n_patriot2011_3.jpg",
-          "/image/novos/n_patriot2011_4.jpg",
+          "/image/novos2/f_patriot_2011_ext.jpg",
+          "/image/novos2/f_patriot_2011_pan.jpg",
+          "/image/novos2/f_patriot_2011_int.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -392,10 +377,9 @@ export const categories = [
         id: 113,
         name: "Paturi (anfíbio)",
         images: [
-          "/image/novos/n_paturi2004_1.jpg",
-          "/image/novos/n_paturi2004_2.jpg",
-          "/image/novos/n_paturi2004_3.jpg",
-          "/image/novos/n_paturi2004_4.jpg",
+          "/image/novos2/f_paturi_2004_ext.jpg",
+          "/image/novos2/f_paturi_2004_pan.jpg",
+          "/image/novos2/f_paturi_2004_int.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -418,9 +402,8 @@ export const categories = [
         id: 114,
         name: "Tecnam P96 Golf",
         images: [
-          "/image/novos/n_tecnamp96golf2000_1.jpg",
-          "/image/novos/n_tecnamp96golf2000_2.jpg",
-          "/image/novos/n_tecnamp96golf2000_3.jpg",
+          "/image/novos2/f_tecnam_p96_golf_2000_ext.jpg",
+          "/image/novos2/f_tecnam_p96_golf_2000_pan.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -443,10 +426,9 @@ export const categories = [
         id: 115,
         name: "Beechcraft Bonanza A35",
         images: [
-          "/image/novos/n_bonanzaa351948_1.jpg",
-          "/image/novos/n_bonanzaa351948_2.jpg",
-          "/image/novos/n_bonanzaa351948_3.jpg",
-          "/image/novos/n_bonanzaa351948_4.jpg",
+          "/image/novos2/f_bonanza_a35_1948_ext.jpg",
+          "/image/novos2/f_bonanza_a35_1948_pan.jpg",
+          "/image/novos2/f_bonanza_a35_1948_int.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -466,10 +448,9 @@ export const categories = [
         id: 116,
         name: "Cessna 172 RG",
         images: [
-          "/image/novos/n_cessna172rg1980_1.jpg",
-          "/image/novos/n_cessna172rg1980_2.jpg",
-          "/image/novos/n_cessna172rg1980_3.jpg",
-          "/image/novos/n_cessna172rg1980_4.jpg",
+          "/image/novos2/f_cessna_172_rg_1980_ext.jpg",
+          "/image/novos2/f_cessna_172_rg_1980_pan.jpg",
+          "/image/novos2/f_cessna_172_rg_1980_int.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -494,10 +475,8 @@ export const categories = [
         id: 117,
         name: "Cessna 180A",
         images: [
-          "/image/novos/n_cessna180a1957_1.jpg",
-          "/image/novos/n_cessna180a1957_2.jpg",
-          "/image/novos/n_cessna180a1957_3.jpg",
-          "/image/novos/n_cessna180a1957_4.jpg",
+          "/image/novos2/f_cessna_180a_1957_ext.jpg",
+          "/image/novos2/f_cessna_180a_1957_pan.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -525,10 +504,7 @@ export const categories = [
         id: 118,
         name: "Piper Malibu Matrix",
         images: [
-          "/image/novos/n_malibumatrix2008_1.jpg",
-          "/image/novos/n_malibumatrix2008_2.jpg",
-          "/image/novos/n_malibumatrix2008_3.jpg",
-          "/image/novos/n_malibumatrix2008_4.jpg",
+          "/image/novos2/f_malibu_matrix_2008_ext.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -907,10 +883,9 @@ export const categories = [
         id: 119,
         name: "Beechcraft Baron G58",
         images: [
-          "/image/novos/n_barong582008_1.jpg",
-          "/image/novos/n_barong582008_2.jpg",
-          "/image/novos/n_barong582008_3.jpg",
-          "/image/novos/n_barong582008_4.jpg",
+          "/image/novos2/f_baron_g58_2008_ext.jpg",
+          "/image/novos2/f_baron_g58_2008_pan.jpg",
+          "/image/novos2/f_baron_g58_2008_int.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -932,10 +907,9 @@ export const categories = [
         id: 120,
         name: "Beechcraft Baron 58",
         images: [
-          "/image/novos/n_baron58jaguar2000_1.jpg",
-          "/image/novos/n_baron58jaguar2000_2.jpg",
-          "/image/novos/n_baron58jaguar2000_3.jpg",
-          "/image/novos/n_baron58jaguar2000_4.jpg",
+          "/image/novos2/f_baron_58_jaguar_2000_ext.jpg",
+          "/image/novos2/f_baron_58_jaguar_2000_pan.jpg",
+          "/image/novos2/f_baron_58_jaguar_2000_int.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -956,10 +930,9 @@ export const categories = [
         id: 121,
         name: "Cessna 310Q",
         images: [
-          "/image/novos/n_cessna310q1970_1.jpg",
-          "/image/novos/n_cessna310q1970_2.jpg",
-          "/image/novos/n_cessna310q1970_3.jpg",
-          "/image/novos/n_cessna310q1970_4.jpg",
+          "/image/novos2/f_cessna_310q_1970_ext.jpg",
+          "/image/novos2/f_cessna_310q_1970_pan.jpg",
+          "/image/novos2/f_cessna_310q_1970_int.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -984,10 +957,9 @@ export const categories = [
         id: 122,
         name: "Piper Seneca V",
         images: [
-          "/image/novos/n_senecav2011_1.jpg",
-          "/image/novos/n_senecav2011_2.jpg",
-          "/image/novos/n_senecav2011_3.jpg",
-          "/image/novos/n_senecav2011_4.jpg",
+          "/image/novos2/f_seneca_v_2011_ext.jpg",
+          "/image/novos2/f_seneca_v_2011_pan.jpg",
+          "/image/novos2/f_seneca_v_2011_int.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -1015,10 +987,9 @@ export const categories = [
         id: 125,
         name: "Embraer Phenom 100EV",
         images: [
-          "/image/novos/n_phenom100ev2018_1.jpg",
-          "/image/novos/n_phenom100ev2018_2.jpg",
-          "/image/novos/n_phenom100ev2018_3.jpg",
-          "/image/novos/n_phenom100ev2018_4.jpg",
+          "/image/novos2/f_phenom_100ev_2018_ext.jpg",
+          "/image/novos2/f_phenom_100ev_2018_pan.jpg",
+          "/image/novos2/f_phenom_100ev_2018_int.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -1069,10 +1040,9 @@ export const categories = [
         id: 123,
         name: "Beechcraft King Air C90A",
         images: [
-          "/image/novos/n_kingairc90a1990_1.jpg",
-          "/image/novos/n_kingairc90a1990_2.jpg",
-          "/image/novos/n_kingairc90a1990_3.jpg",
-          "/image/novos/n_kingairc90a1990_4.jpg",
+          "/image/novos2/f_king_air_c90a_1990_ext.jpg",
+          "/image/novos2/f_king_air_c90a_1990_pan.jpg",
+          "/image/novos2/f_king_air_c90a_1990_int.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
@@ -1100,10 +1070,9 @@ export const categories = [
         id: 124,
         name: "Beechcraft King Air 200",
         images: [
-          "/image/novos/n_kingair2001980_1.jpg",
-          "/image/novos/n_kingair2001980_2.jpg",
-          "/image/novos/n_kingair2001980_3.jpg",
-          "/image/novos/n_kingair2001980_4.jpg",
+          "/image/novos2/f_king_air_200_1980_ext.jpg",
+          "/image/novos2/f_king_air_200_1980_pan.jpg",
+          "/image/novos2/f_king_air_200_1980_int.jpg",
         ],
         price: "Valor sob consulta",
         specs: {
