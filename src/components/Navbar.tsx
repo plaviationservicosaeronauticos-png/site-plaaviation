@@ -1,0 +1,135 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Plane, ChevronDown, HeaterIcon as Helicopter, Wrench } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { categories } from '../data/aircraft';
+
+export default function Navbar() {
+  const [showAircraftMenu, setShowAircraftMenu] = useState(false);
+  const [showHelicopterMenu, setShowHelicopterMenu] = useState(false);
+  const navigate = useNavigate();
+
+  const handleCategoryClick = (category: string) => {
+    navigate(`/inventory?category=${encodeURIComponent(category)}`);
+  };
+
+  const aircraftCategories = categories.filter(cat => !cat.name.toLowerCase().includes('helicóptero'));
+  const helicopterCategories = categories.filter(cat => cat.name.toLowerCase().includes('helicóptero'));
+
+  return (
+    <motion.nav 
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      className="fixed w-full bg-black/10 backdrop-blur-md z-50"
+    >
+      <div className="container mx-auto px-6 py-4">
+        <div className="flex items-center justify-between">
+          <Link to="/">
+            <motion.div 
+              className="flex items-center space-x-2 text-white"
+              whileHover={{ scale: 1.05 }}
+            >
+              <Plane className="h-8 w-8" />
+              <span className="text-2xl font-bold"><span className="text-[#A62116]">P.L.A{" "}</span>Aviation</span>
+            </motion.div>
+          </Link>
+          
+          <div className="hidden md:flex items-center space-x-8">
+            {/* Aircraft Dropdown */}
+            <div 
+              className="relative"
+              onMouseEnter={() => setShowAircraftMenu(true)}
+              onMouseLeave={() => setShowAircraftMenu(false)}
+            >
+              <button className="flex items-center gap-2 text-white hover:text-gray-300 transition-colors">
+                <Plane className="w-5 h-5" />
+                <span>Aviões à Venda</span>
+                <ChevronDown className="w-4 h-4" />
+              </button>
+
+              <AnimatePresence>
+                {showAircraftMenu && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 10 }}
+                    className="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-lg overflow-hidden"
+                  >
+                    {aircraftCategories.map((category, index) => (
+                      <button
+                        key={index}
+                        onClick={() => handleCategoryClick(category.name)}
+                        className="w-full px-4 py-3 text-left text-gray-700 hover:bg-gray-50 transition-colors flex items-center gap-2"
+                      >
+                        <Plane className="w-4 h-4" />
+                        {category.name}
+                      </button>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Helicopter Dropdown */}
+            <div 
+              className="relative"
+              onMouseEnter={() => setShowHelicopterMenu(true)}
+              onMouseLeave={() => setShowHelicopterMenu(false)}
+            >
+              <button className="flex items-center gap-2 text-white hover:text-gray-300 transition-colors">
+                <Helicopter className="w-5 h-5" />
+                <span>Helicópteros à Venda</span>
+                <ChevronDown className="w-4 h-4" />
+              </button>
+
+              <AnimatePresence>
+                {showHelicopterMenu && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 10 }}
+                    className="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-lg overflow-hidden"
+                  >
+                    {helicopterCategories.map((category, index) => (
+                      <button
+                        key={index}
+                        onClick={() => handleCategoryClick(category.name)}
+                        className="w-full px-4 py-3 text-left text-gray-700 hover:bg-gray-50 transition-colors flex items-center gap-2"
+                      >
+                        <Helicopter className="w-4 h-4" />
+                        {category.name}
+                      </button>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            <Link 
+              to="/services"
+              className="flex items-center gap-2 text-white hover:text-gray-300 transition-colors"
+            >
+              <Wrench className="w-5 h-5" />
+              <span>Serviços</span>
+            </Link>
+            <NavLink href="#about">Sobre</NavLink>
+            <NavLink href="#contact">Contato</NavLink>
+          </div>
+        </div>
+      </div>
+    </motion.nav>
+  );
+}
+
+function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <motion.a
+      href={href}
+      className="text-white hover:text-gray-300 transition-colors"
+      whileHover={{ scale: 1.1 }}
+      whileTap={{ scale: 0.95 }}
+    >
+      {children}
+    </motion.a>
+  );
+}
