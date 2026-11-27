@@ -28,7 +28,7 @@ export default function Carousel({images}: aircraftCarouselProps) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="h-full  object-cover"
+        className="h-full w-full object-contain"
       />
       
       <button

@@ -93,7 +93,7 @@ export default function AircraftDetails() {
           <div className="prose max-w-none">
             {(aircraft.itens.length > 0 || aircraft.options.length > 0) && (
               <div className="flex flex-col md:flex-row gap-12">
-                {aircraft.itens && (
+                {aircraft.itens.length > 0 && (
                   <div className="flex-1">
                     <h2 className="text-2xl font-bold mb-4">Itens de Série</h2>
                     <ul className="list-disc pl-6 text-gray-600 mb-8">
@@ -103,7 +103,7 @@ export default function AircraftDetails() {
                     </ul>
                   </div>
                 )}
-                {aircraft.options && (
+                {aircraft.options.length > 0 && (
                   <div className="flex-1">
                     <h2 className="text-2xl font-bold mb-4">Opcionais</h2>
                     <ul className="list-disc pl-6 text-gray-600 mb-8">
