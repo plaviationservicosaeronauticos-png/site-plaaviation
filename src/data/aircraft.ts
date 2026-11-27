@@ -3,6 +3,40 @@ export const categories = [
     name: "Helicópteros",
     aircraft: [
       {
+        id: 101,
+        name: "Robinson R44 Raven II",
+        images: [
+          "/image/novos/n_r44ravenii2018_1.jpg",
+          "/image/novos/n_r44ravenii2018_2.jpg",
+          "/image/novos/n_r44ravenii2018_3.jpg",
+          "/image/novos/n_r44ravenii2018_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "4",
+          year: "2018",
+          hour: "740 h",
+        },
+        characteristics: [
+          "Único dono e apenas 740 horas totais",
+          "Ar-condicionado",
+          "Assentos em couro bege",
+          "Pintura metálica personalizada",
+          "4 janelas tipo bolha",
+          "Fones Bose A20 com Bluetooth"
+        ],
+        itens: [
+          "Garmin G500H (PFD/MFD)",
+          "Garmin GTN 750 (COM2)",
+          "Transponder Garmin GTX 335 ADS-B Out",
+          "Áudio Garmin GMA 350H",
+          "Piloto automático Genesys HeliSAS",
+          "Strobe branco, relógio digital e 2 portas USB",
+          "Extintor de incêndio"
+        ],
+        options: [],
+      },
+      {
         id: 1,
         name: "ROBINSON R44",
         images: [
@@ -61,6 +95,468 @@ export const categories = [
   {
     name: "Monomotor",
     aircraft: [
+      {
+        id: 102,
+        name: "Aero Bravo 700",
+        images: [
+          "/image/novos/n_aerobravo7002006_1.jpg",
+          "/image/novos/n_aerobravo7002006_2.jpg",
+          "/image/novos/n_aerobravo7002006_3.jpg",
+          "/image/novos/n_aerobravo7002006_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "2",
+          year: "2006",
+          hour: "1.100 h",
+        },
+        characteristics: [
+          "Motor Rotax 912 revisado",
+          "900 horas disponíveis no motor",
+          "Todas as cadernetas"
+        ],
+        itens: [
+          "GPS Garmin Aera 500"
+        ],
+        options: [],
+      },
+      {
+        id: 103,
+        name: "Amazon",
+        images: [
+          "/image/novos/n_amazon2015_1.jpg",
+          "/image/novos/n_amazon2015_2.jpg",
+          "/image/novos/n_amazon2015_3.jpg",
+          "/image/novos/n_amazon2015_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "2",
+          year: "2015",
+          hour: "700 h",
+        },
+        characteristics: [
+          "Perfeito para voos de lazer",
+          "Rotax 912 100 hp com 1.300 h disponíveis",
+          "Experimental com certificado a bordo",
+          "Estuda troca"
+        ],
+        itens: [
+          "EFIS Dynon D100",
+          "GPS Garmin 795",
+          "Transponder Garmin"
+        ],
+        options: [],
+      },
+      {
+        id: 104,
+        name: "Experimental (estrutura)",
+        images: [
+          "/image/novos/n_experimental2013_1.jpg",
+          "/image/novos/n_experimental2013_2.jpg",
+          "/image/novos/n_experimental2013_3.jpg",
+          "/image/novos/n_experimental2013_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "Consulte",
+          year: "2013",
+          hour: "Consulte",
+        },
+        characteristics: [
+          "Estrutura vendida sem documentação",
+          "Motor Honda 1.5 turbo revisado",
+          "Célula em fibra de vidro",
+          "Asas em alumínio"
+        ],
+        itens: [],
+        options: [],
+      },
+      {
+        id: 105,
+        name: "Flyer RV-7",
+        images: [
+          "/image/novos/n_flyerrv72013_1.jpg",
+          "/image/novos/n_flyerrv72013_2.jpg",
+          "/image/novos/n_flyerrv72013_3.jpg",
+          "/image/novos/n_flyerrv72013_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "2",
+          year: "2013",
+          hour: "620 h",
+        },
+        characteristics: [
+          "Motor Lycoming 200 hp com 1.380 h disponíveis",
+          "Kit acrobático",
+          "Kit fumaça",
+          "Pronta entrega no Brasil"
+        ],
+        itens: [
+          "Garmin G3X dual",
+          "Garmin GNS 430",
+          "GPS Garmin 695",
+          "Piloto automático"
+        ],
+        options: [],
+      },
+      {
+        id: 106,
+        name: "Flyer RV-7A",
+        images: [
+          "/image/novos/n_flyerrv7a2008_1.jpg",
+          "/image/novos/n_flyerrv7a2008_2.jpg",
+          "/image/novos/n_flyerrv7a2008_3.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "2",
+          year: "2008",
+          hour: "Consulte",
+        },
+        characteristics: [
+          "Clássico RV-7A fabricado pela Flyer",
+          "Experimental com certificado a bordo"
+        ],
+        itens: [],
+        options: [],
+      },
+      {
+        id: 107,
+        name: "Impaer Excel",
+        images: [
+          "/image/novos/n_impaerexcel2010_1.jpg",
+          "/image/novos/n_impaerexcel2010_2.jpg",
+          "/image/novos/n_impaerexcel2010_3.jpg",
+          "/image/novos/n_impaerexcel2010_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "3",
+          year: "2010",
+          hour: "350 h",
+        },
+        characteristics: [
+          "Apenas 350 horas totais",
+          "Rotax 914 Turbo com 1.650 h disponíveis",
+          "Pintura e interior em perfeitas condições",
+          "Experimental com certificado a bordo"
+        ],
+        itens: [
+          "GPS Garmin 660",
+          "Piloto automático"
+        ],
+        options: [],
+      },
+      {
+        id: 108,
+        name: "Kit Fox II",
+        images: [
+          "/image/novos/n_kitfoxii1993_1.jpg",
+          "/image/novos/n_kitfoxii1993_2.jpg",
+          "/image/novos/n_kitfoxii1993_3.jpg",
+          "/image/novos/n_kitfoxii1993_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "2",
+          year: "1993",
+          hour: "Consulte",
+        },
+        characteristics: [
+          "Pronto para a aventura",
+          "Pneus tundra Airstreak",
+          "Experimental com certificado a bordo"
+        ],
+        itens: [],
+        options: [],
+      },
+      {
+        id: 109,
+        name: "KolbFlyer SS",
+        images: [
+          "/image/novos/n_kolbflyerss2013_1.jpg",
+          "/image/novos/n_kolbflyerss2013_2.jpg",
+          "/image/novos/n_kolbflyerss2013_3.jpg",
+          "/image/novos/n_kolbflyerss2013_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "2",
+          year: "2013",
+          hour: "Consulte",
+        },
+        characteristics: [
+          "Experimental de lazer",
+          "2 lugares",
+          "Experimental com certificado a bordo"
+        ],
+        itens: [],
+        options: [],
+      },
+      {
+        id: 110,
+        name: "New Conquest 2015 · Full G3X",
+        images: [
+          "/image/novos/n_newconquest2015fabio_1.jpg",
+          "/image/novos/n_newconquest2015fabio_2.jpg",
+          "/image/novos/n_newconquest2015fabio_3.jpg",
+          "/image/novos/n_newconquest2015fabio_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "2",
+          year: "2015",
+          hour: "700 h",
+        },
+        characteristics: [
+          "Homologado para VFR noturno",
+          "1.300 h disponíveis no motor",
+          "7 h de autonomia (tanques estendidos)",
+          "Sem histórico de acidentes ou incidentes",
+          "Histórico completo de manutenções de motor, célula e hélice",
+          "Pintura e interior nota 10",
+          "Iluminação LED, flap e compensador elétricos"
+        ],
+        itens: [
+          "2x Garmin G3X 10,6\" touch",
+          "Piloto automático Garmin GMC 307 (2 eixos + auto trim)",
+          "Áudio Garmin GMA 240",
+          "Transponder Garmin GTX 327",
+          "Rádio Garmin GTR 225",
+          "ADS-B Garmin GDL 50R",
+          "Traffic Watch ATD300",
+          "ELT ACK406",
+          "Instrumentos analógicos de backup"
+        ],
+        options: [],
+      },
+      {
+        id: 111,
+        name: "New Conquest 2015 · G3X",
+        images: [
+          "/image/novos/n_newconquest2015_1.jpg",
+          "/image/novos/n_newconquest2015_2.jpg",
+          "/image/novos/n_newconquest2015_3.jpg",
+          "/image/novos/n_newconquest2015_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "2",
+          year: "2015",
+          hour: "660 h",
+        },
+        characteristics: [
+          "Full Garmin com G3X",
+          "Rotax 912 ULS 100 hp com 1.340 h disponíveis",
+          "Revisões e documentação em dia",
+          "Experimental com certificado a bordo"
+        ],
+        itens: [
+          "Garmin G3X",
+          "GPS Garmin 796 Touch",
+          "Piloto automático",
+          "Rádio e transponder"
+        ],
+        options: [],
+      },
+      {
+        id: 112,
+        name: "Patriot",
+        images: [
+          "/image/novos/n_patriot2011_1.jpg",
+          "/image/novos/n_patriot2011_2.jpg",
+          "/image/novos/n_patriot2011_3.jpg",
+          "/image/novos/n_patriot2011_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "2",
+          year: "2011",
+          hour: "430 h",
+        },
+        characteristics: [
+          "Apenas 430 horas totais",
+          "Rotax 912 100 hp",
+          "Aeronave muito conservada",
+          "Estuda troca"
+        ],
+        itens: [
+          "Painel Garmin",
+          "Piloto automático"
+        ],
+        options: [],
+      },
+      {
+        id: 113,
+        name: "Paturi (anfíbio)",
+        images: [
+          "/image/novos/n_paturi2004_1.jpg",
+          "/image/novos/n_paturi2004_2.jpg",
+          "/image/novos/n_paturi2004_3.jpg",
+          "/image/novos/n_paturi2004_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "2",
+          year: "2004",
+          hour: "800 h",
+        },
+        characteristics: [
+          "Versátil no ar e na água",
+          "Rotax 912 ULS",
+          "Revisão de 5 anos do Rotax feita em 2024",
+          "Revisões em oficina homologada",
+          "Cadernetas e diário de bordo",
+          "Estuda troca"
+        ],
+        itens: [],
+        options: [],
+      },
+      {
+        id: 114,
+        name: "Tecnam P96 Golf",
+        images: [
+          "/image/novos/n_tecnamp96golf2000_1.jpg",
+          "/image/novos/n_tecnamp96golf2000_2.jpg",
+          "/image/novos/n_tecnamp96golf2000_3.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "2",
+          year: "2000",
+          hour: "1.500 h",
+        },
+        characteristics: [
+          "Pintura nota 10",
+          "Rotax 100 hp",
+          "Manutenções em dia e documentação completa",
+          "Ideal para instrução e lazer"
+        ],
+        itens: [
+          "Piloto automático 2 eixos"
+        ],
+        options: [],
+      },
+      {
+        id: 115,
+        name: "Beechcraft Bonanza A35",
+        images: [
+          "/image/novos/n_bonanzaa351948_1.jpg",
+          "/image/novos/n_bonanzaa351948_2.jpg",
+          "/image/novos/n_bonanzaa351948_3.jpg",
+          "/image/novos/n_bonanzaa351948_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "4",
+          year: "1948",
+          hour: "5.010 h",
+        },
+        characteristics: [
+          "Clássico Beechcraft pronto para voar",
+          "Continental IO-470J 225 hp",
+          "1.750 h disponíveis no motor"
+        ],
+        itens: [],
+        options: [],
+      },
+      {
+        id: 116,
+        name: "Cessna 172 RG",
+        images: [
+          "/image/novos/n_cessna172rg1980_1.jpg",
+          "/image/novos/n_cessna172rg1980_2.jpg",
+          "/image/novos/n_cessna172rg1980_3.jpg",
+          "/image/novos/n_cessna172rg1980_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "4",
+          year: "1980",
+          hour: "9.450 h",
+        },
+        characteristics: [
+          "Pintura nova (2025)",
+          "220 h após revisão geral do motor",
+          "1.790 h disponíveis no motor",
+          "Trem de pouso revisado",
+          "Manutenções em dia"
+        ],
+        itens: [
+          "Garmin G5",
+          "Piloto automático Garmin GFC 500"
+        ],
+        options: [],
+      },
+      {
+        id: 117,
+        name: "Cessna 180A",
+        images: [
+          "/image/novos/n_cessna180a1957_1.jpg",
+          "/image/novos/n_cessna180a1957_2.jpg",
+          "/image/novos/n_cessna180a1957_3.jpg",
+          "/image/novos/n_cessna180a1957_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "4",
+          year: "1957",
+          hour: "9.500 h",
+        },
+        characteristics: [
+          "Motor com 150 h após revisão geral",
+          "Hélice 88\" nova, com 350 h desde zero",
+          "Spinner novo",
+          "Interior novo",
+          "Entrada para fones em todos os assentos"
+        ],
+        itens: [
+          "Garmin GNS 430W",
+          "Transponder Garmin GTX 327",
+          "Áudio Garmin GMA 340",
+          "Rádio King",
+          "Monitor de motor EDM 830"
+        ],
+        options: [],
+      },
+      {
+        id: 118,
+        name: "Piper Malibu Matrix",
+        images: [
+          "/image/novos/n_malibumatrix2008_1.jpg",
+          "/image/novos/n_malibumatrix2008_2.jpg",
+          "/image/novos/n_malibumatrix2008_3.jpg",
+          "/image/novos/n_malibumatrix2008_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "6",
+          year: "2008",
+          hour: "68 h",
+        },
+        characteristics: [
+          "Apenas 68 horas desde novo",
+          "Certificado FIKI (voo em condição de gelo)",
+          "Lycoming TIO-540-AE2A turbonormalizado",
+          "Ar-condicionado e oxigênio de fábrica",
+          "Interior executivo em club, couro Saddle Brown",
+          "Sempre hangarado, cadernetas completas",
+          "Garantia transferível"
+        ],
+        itens: [
+          "Avidyne Entegra PFD/MFD",
+          "2x Garmin GNS 430 WAAS",
+          "Piloto automático S-TEC 55X",
+          "TCAS",
+          "Detecção de tempo e raios",
+          "ADS-B",
+          "Speed brakes e degelo de hélice",
+          "Hélice Hartzell tripá"
+        ],
+        options: [],
+      },
       {
         id: 2,
         name: "Cirrus",
@@ -405,8 +901,141 @@ export const categories = [
     ],
   },
   {
+    name: "Bimotor",
+    aircraft: [
+      {
+        id: 119,
+        name: "Beechcraft Baron G58",
+        images: [
+          "/image/novos/n_barong582008_1.jpg",
+          "/image/novos/n_barong582008_2.jpg",
+          "/image/novos/n_barong582008_3.jpg",
+          "/image/novos/n_barong582008_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "6",
+          year: "2008",
+          hour: "1.830 h",
+        },
+        characteristics: [
+          "Motor zero hora após TBO",
+          "Pintura e interior nota 10",
+          "Documentação em dia"
+        ],
+        itens: [
+          "Garmin G1000"
+        ],
+        options: [],
+      },
+      {
+        id: 120,
+        name: "Beechcraft Baron 58",
+        images: [
+          "/image/novos/n_baron58jaguar2000_1.jpg",
+          "/image/novos/n_baron58jaguar2000_2.jpg",
+          "/image/novos/n_baron58jaguar2000_3.jpg",
+          "/image/novos/n_baron58jaguar2000_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "6",
+          year: "2000",
+          hour: "3.750 h",
+        },
+        characteristics: [
+          "Bimotor Beechcraft em excelente estado",
+          "500 h após troca do motor",
+          "Documentação 100% em dia",
+          "Estuda troca"
+        ],
+        itens: [],
+        options: [],
+      },
+      {
+        id: 121,
+        name: "Cessna 310Q",
+        images: [
+          "/image/novos/n_cessna310q1970_1.jpg",
+          "/image/novos/n_cessna310q1970_2.jpg",
+          "/image/novos/n_cessna310q1970_3.jpg",
+          "/image/novos/n_cessna310q1970_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "6",
+          year: "1970",
+          hour: "8.850 h",
+        },
+        characteristics: [
+          "Bimotor IFR com piloto automático",
+          "320 h disponíveis no motor",
+          "Hélice com 920 h disponíveis",
+          "Estuda troca"
+        ],
+        itens: [
+          "Garmin GNS 430",
+          "Transponder Garmin GTX 327",
+          "Piloto automático"
+        ],
+        options: [],
+      },
+      {
+        id: 122,
+        name: "Piper Seneca V",
+        images: [
+          "/image/novos/n_senecav2011_1.jpg",
+          "/image/novos/n_senecav2011_2.jpg",
+          "/image/novos/n_senecav2011_3.jpg",
+          "/image/novos/n_senecav2011_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "6",
+          year: "2011",
+          hour: "2.500 h",
+        },
+        characteristics: [
+          "Bimotor turboalimentado",
+          "Painel Garmin G600",
+          "6 lugares"
+        ],
+        itens: [
+          "Garmin G600",
+          "Garmin GNS"
+        ],
+        options: [],
+      },
+    ],
+  },
+  {
     name: "Jato executivo",
     aircraft: [
+      {
+        id: 125,
+        name: "Embraer Phenom 100EV",
+        images: [
+          "/image/novos/n_phenom100ev2018_1.jpg",
+          "/image/novos/n_phenom100ev2018_2.jpg",
+          "/image/novos/n_phenom100ev2018_3.jpg",
+          "/image/novos/n_phenom100ev2018_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "8",
+          year: "2018",
+          hour: "980 h",
+        },
+        characteristics: [
+          "Jato executivo com apenas 980 horas",
+          "840 ciclos",
+          "8 assentos"
+        ],
+        itens: [
+          "Prodigy Touch (Garmin G3000)"
+        ],
+        options: [],
+      },
       {
         id: 14,
         name: "Hawker400XP",
@@ -436,6 +1065,64 @@ export const categories = [
   {
     name: "Turbo Hélice",
     aircraft: [
+      {
+        id: 123,
+        name: "Beechcraft King Air C90A",
+        images: [
+          "/image/novos/n_kingairc90a1990_1.jpg",
+          "/image/novos/n_kingairc90a1990_2.jpg",
+          "/image/novos/n_kingairc90a1990_3.jpg",
+          "/image/novos/n_kingairc90a1990_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "5",
+          year: "1990",
+          hour: "4.880 h",
+        },
+        characteristics: [
+          "Glass cockpit Garmin, pronto para voar",
+          "5 passageiros"
+        ],
+        itens: [
+          "Garmin G600TXi",
+          "2x Garmin GTN 750Xi",
+          "Piloto automático Garmin GFC 600",
+          "Transponder GTX 335R",
+          "Áudio GMA 35",
+          "TAWS KGP560",
+          "Skywatch",
+          "ELT 406"
+        ],
+        options: [],
+      },
+      {
+        id: 124,
+        name: "Beechcraft King Air 200",
+        images: [
+          "/image/novos/n_kingair2001980_1.jpg",
+          "/image/novos/n_kingair2001980_2.jpg",
+          "/image/novos/n_kingair2001980_3.jpg",
+          "/image/novos/n_kingair2001980_4.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "11",
+          year: "1980",
+          hour: "Consulte",
+        },
+        characteristics: [
+          "Motores Blackhawk",
+          "Interior zero (2023)",
+          "Pintura zero (2022)",
+          "Painel retrofitado zero (2022)",
+          "Hélices e trem de pouso zero (2022)",
+          "Freios e bicos zero (2024)",
+          "Sistema de flaps zero (2023)"
+        ],
+        itens: [],
+        options: [],
+      },
       {
         id: 15,
         name: "King Air C90A",
