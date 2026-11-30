@@ -287,6 +287,30 @@ export const categories = [
         options: [],
       },
       {
+        id: 126,
+        name: "Lancair Legacy FG",
+        images: [
+          "/image/novos2/f_lancair_legacy_fg_2010_ext.jpg",
+          "/image/novos2/f_lancair_legacy_fg_2010_pan.jpg",
+          "/image/novos2/f_lancair_legacy_fg_2010_int.jpg",
+          "/image/novos2/f_lancair_legacy_fg_2010_frente.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "2",
+          year: "2010",
+          hour: "130 h",
+        },
+        characteristics: [
+          "Apenas 130 horas totais",
+          "Motor de 210 hp",
+          "2 lugares lado a lado",
+          "Experimental com certificado a bordo"
+        ],
+        itens: [],
+        options: [],
+      },
+      {
         id: 110,
         name: "New Conquest 2015 · Full G3X",
         images: [
