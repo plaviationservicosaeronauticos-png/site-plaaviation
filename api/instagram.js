@@ -108,6 +108,11 @@ async function tratar(ev) {
 async function diagnostico() {
   const tok = env('META_PAGE_TOKEN'), app = `974737002032120|${env('META_APP_SECRET')}`;
   const out = {token_configurado: !!tok, app_secret_configurado: !!env('META_APP_SECRET'), verify_configurado: !!env('META_VERIFY_TOKEN'), modo_teste: env('MODO_TESTE') === '1', usuarios_teste: env('TESTE_USUARIOS') ? env('TESTE_USUARIOS').split(',').length : 0};
+  if (tok) {
+    const me = await fetch(`${GRAPH}/me?fields=id,name&access_token=${encodeURIComponent(tok.trim())}`).then((x) => x.json()).catch(() => ({}));
+    out.token_responde_como = me.name || null; out.token_erro = me.error?.message || null;
+    out.tamanhos = {token: tok.length, token_sem_espacos: tok.trim().length, secret: env('META_APP_SECRET').length, secret_sem_espacos: env('META_APP_SECRET').trim().length};
+  }
   if (tok && env('META_APP_SECRET')) {
     const r = await fetch(`${GRAPH}/debug_token?input_token=${encodeURIComponent(tok)}&access_token=${encodeURIComponent(app)}`).then((x) => x.json()).catch(() => ({}));
     const d = r.data || {};
