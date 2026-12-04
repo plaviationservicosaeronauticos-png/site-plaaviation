@@ -87,10 +87,13 @@ async function tratar(ev) {
   const dia = Date.now() - 24 * 3600e3;
   const recentes = hist.filter((m) => new Date(m.created_time).getTime() > dia);
   const daPagina = recentes.filter((m) => m.from?.id === IG_ID || m.from?.id === PAGE_ID).length;
-  const telefoneAntes = recentes.filter((m) => m.id !== ultima.id).some((m) => m.from?.id !== IG_ID && m.from?.id !== PAGE_ID && temTelefone(m.message));
-  if (telefoneAntes) { console.log('agente: pulou, lead já mandou telefone antes'); return; }
+  const ehPagina = (m) => m.from?.id === IG_ID || m.from?.id === PAGE_ID;
+  const iUltPagina = recentes.findIndex(ehPagina); // -1 = a Página ainda não respondeu em 24 h
+  const pendentes = iUltPagina === -1 ? recentes : recentes.slice(0, iUltPagina); // mensagens do cliente ainda sem resposta
+  const anteriores = iUltPagina === -1 ? [] : recentes.slice(iUltPagina);
+  if (anteriores.some((m) => !ehPagina(m) && temTelefone(m.message))) { console.log('agente: pulou, lead já mandou telefone antes'); return; }
 
-  if (temTelefone(texto)) { await enviar(igsid, respostaTelefone({nome: perfil.name})); console.log('agente: respondeu telefone'); return; }
+  if (temTelefone(texto) || pendentes.some((m) => temTelefone(m.message))) { await enviar(igsid, respostaTelefone({nome: perfil.name})); console.log('agente: respondeu telefone'); return; }
 
   if (daPagina === 0) {
     // De onde veio: anúncio, story respondido ou a própria mensagem
