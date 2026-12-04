@@ -63,7 +63,7 @@ async function tratar(ev) {
 
   // Pergunta pronta (Ice Breaker) tocada pelo cliente
   if (ev.postback?.payload) {
-    await esperar(4000 + Math.random() * 4000);
+    await esperar(3000 + Math.random() * 3000);
     const txt = respostaPergunta(ev.postback.payload, perfil.name);
     if (txt) await enviar(igsid, txt);
     return;
@@ -73,8 +73,9 @@ async function tratar(ev) {
   if (!msg) return;
   const texto = msg.text || '';
 
-  // Atraso para parecer atendimento humano (30 a 50 s)
-  await esperar(30000 + Math.random() * 20000);
+  // Atraso para parecer atendimento humano (padrão 10 a 20 s; ajustável por ATRASO_MIN_S e ATRASO_MAX_S na Vercel)
+  const min = Number(env('ATRASO_MIN_S', '10')), max = Math.max(min, Number(env('ATRASO_MAX_S', '20')));
+  await esperar((min + Math.random() * (max - min)) * 1000);
 
   const hist = await historico(igsid);
   if (!hist.length) { console.log('agente: histórico vazio'); return; }
