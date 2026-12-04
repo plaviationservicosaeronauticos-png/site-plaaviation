@@ -1,0 +1,240 @@
+{
+ "atualizado": "2026-12-04",
+ "fonte": "Ficha das Aeronaves (só campos públicos)",
+ "aeronaves": [
+  {
+   "modelo": "Baron G58",
+   "ano": 2008,
+   "horas": "1.830 h",
+   "painel": "Garmin G1000",
+   "motor": "Motor zero hora após TBO",
+   "horas_motor": null,
+   "destaque": "Garmin G1000. Interior nota 10."
+  },
+  {
+   "modelo": "Baron 58 Jaguar",
+   "ano": 2000,
+   "horas": "3.750 h",
+   "painel": null,
+   "motor": "500 h após troca do motor",
+   "horas_motor": null,
+   "destaque": "Bimotor Beechcraft. Excelente estado."
+  },
+  {
+   "modelo": "Seneca V",
+   "ano": 2011,
+   "horas": "2.500 h",
+   "painel": "Garmin G600 + GNS",
+   "motor": "Bimotor turboalimentado",
+   "horas_motor": null,
+   "destaque": "Bimotor turbo. Painel Garmin G600."
+  },
+  {
+   "modelo": "Phenom 100EV",
+   "ano": 2018,
+   "horas": "980 h",
+   "painel": "Embraer Prodigy Touch (base Garmin G3000)",
+   "motor": null,
+   "horas_motor": null,
+   "destaque": "Jato executivo com apenas 980 horas."
+  },
+  {
+   "modelo": "Cessna 310Q",
+   "ano": 1970,
+   "horas": "8.850 h (célula)",
+   "painel": "GNS 430; GTX 327; piloto automático",
+   "motor": null,
+   "horas_motor": "320 h",
+   "destaque": "Bimotor IFR com piloto automático."
+  },
+  {
+   "modelo": "Cessna 180A",
+   "ano": 1957,
+   "horas": "9.500 h",
+   "painel": "GNS 430W; GTX 327; áudio GMA 340; EDM 830",
+   "motor": "150 h após geral",
+   "horas_motor": null,
+   "destaque": "Motor revisado. Hélice nova."
+  },
+  {
+   "modelo": "New Conquest",
+   "ano": 2015,
+   "horas": "660 h",
+   "painel": "Garmin G3X; GPS 796 Touch; piloto automático",
+   "motor": "Rotax 912 ULS 100 hp",
+   "horas_motor": "1.340 h",
+   "destaque": "Full Garmin com G3X. Revisões em dia."
+  },
+  {
+   "modelo": "Aero Bravo 700",
+   "ano": 2006,
+   "horas": "1.100 h",
+   "painel": "Painel básico; GPS Aera 500",
+   "motor": "Rotax 912 revisado",
+   "horas_motor": "900 h",
+   "destaque": "Motor revisado. Todas as cadernetas."
+  },
+  {
+   "modelo": "Amazon",
+   "ano": 2015,
+   "horas": "700 h",
+   "painel": "EFIS Dynon D100; GPS 795; transponder Garmin",
+   "motor": "Rotax 912 100 hp",
+   "horas_motor": "1.300 h",
+   "destaque": "Perfeito para voos de lazer."
+  },
+  {
+   "modelo": "Impaer Excel",
+   "ano": 2010,
+   "horas": "350 h",
+   "painel": "GPS Garmin 660; piloto automático",
+   "motor": "Rotax 914 Turbo",
+   "horas_motor": "1.650 h",
+   "destaque": "Rotax 914 Turbo. Apenas 350 horas."
+  },
+  {
+   "modelo": "Flyer RV-7",
+   "ano": 2013,
+   "horas": "620 h",
+   "painel": "G3X dual; GNS 430; GPS 695; piloto automático",
+   "motor": "Lycoming 200 hp",
+   "horas_motor": "1.380 h",
+   "destaque": "200 hp, acrobático e painel G3X dual."
+  },
+  {
+   "modelo": "Malibu Matrix",
+   "ano": 2008,
+   "horas": "68 h (desde novo)",
+   "painel": "Avidyne Entegra; 2x Garmin GNS 430 WAAS; piloto automático S-TEC 55X",
+   "motor": "Lycoming TIO-540-AE2A turbonormalizado",
+   "horas_motor": "1.932 h",
+   "destaque": "Apenas 68 horas. Certificado FIKI."
+  },
+  {
+   "modelo": "King Air C90A",
+   "ano": 1990,
+   "horas": "4.880 h",
+   "painel": "G600TXi; 2x GTN 750Xi; GFC 600",
+   "motor": null,
+   "horas_motor": null,
+   "destaque": "Glass cockpit Garmin. Pronto para voar."
+  },
+  {
+   "modelo": "R44 Raven II",
+   "ano": 2018,
+   "horas": "740 h",
+   "painel": "Garmin G500H; GTN 750; piloto automático HeliSAS",
+   "motor": null,
+   "horas_motor": null,
+   "destaque": "Segundo dono. Apenas 740 horas."
+  },
+  {
+   "modelo": "Tecnam P96 Golf",
+   "ano": 2000,
+   "horas": "1.500 h",
+   "painel": "Piloto automático 2 eixos",
+   "motor": "Rotax 100 hp",
+   "horas_motor": null,
+   "destaque": "Piloto automático 2 eixos. Pintura nota 10."
+  },
+  {
+   "modelo": "Paturi",
+   "ano": 2004,
+   "horas": "800 h",
+   "painel": null,
+   "motor": "Rotax 912 ULS",
+   "horas_motor": null,
+   "destaque": "Versátil no ar e na água."
+  },
+  {
+   "modelo": "Bonanza A35",
+   "ano": 1948,
+   "horas": "5.010 h",
+   "painel": null,
+   "motor": "Continental IO-470J 225 hp",
+   "horas_motor": "1.750 h",
+   "destaque": "Clássico Beechcraft. Pronto para voar."
+  },
+  {
+   "modelo": "Cessna 172 RG",
+   "ano": 1980,
+   "horas": "9.450 h",
+   "painel": "Garmin G5; piloto automático GFC 500",
+   "motor": null,
+   "horas_motor": "1.790 h",
+   "destaque": "Garmin G5 e GFC 500. Pintura nova."
+  },
+  {
+   "modelo": "Patriot",
+   "ano": 2011,
+   "horas": "430 h",
+   "painel": "Painel Garmin; piloto automático",
+   "motor": "Rotax 912 100 hp",
+   "horas_motor": null,
+   "destaque": "Apenas 430 horas. Painel Garmin."
+  },
+  {
+   "modelo": "King Air 200",
+   "ano": 1980,
+   "horas": null,
+   "painel": "Painel retrofitado zero 2022",
+   "motor": "Motores Blackhawk",
+   "horas_motor": "1.650 h (aprox.)",
+   "destaque": "Motores Blackhawk. Interior zero 2023."
+  },
+  {
+   "modelo": "Kit Fox II",
+   "ano": 1993,
+   "horas": null,
+   "painel": null,
+   "motor": null,
+   "horas_motor": null,
+   "destaque": "Pneus tundra. Pronto para a aventura."
+  },
+  {
+   "modelo": "Kolb Flyer",
+   "ano": 2013,
+   "horas": null,
+   "painel": null,
+   "motor": null,
+   "horas_motor": null,
+   "destaque": "Experimental de lazer. 2 lugares."
+  },
+  {
+   "modelo": "Flyer RV-7A",
+   "ano": 2008,
+   "horas": null,
+   "painel": null,
+   "motor": null,
+   "horas_motor": null,
+   "destaque": "Clássico RV-7A. Fabricado pela Flyer."
+  },
+  {
+   "modelo": "Experimental",
+   "ano": 2013,
+   "horas": null,
+   "painel": null,
+   "motor": "Motor Honda 1.5 turbo (revisado)",
+   "horas_motor": null,
+   "destaque": "Estrutura sem documentação. Motor Honda 1.5 turbo."
+  },
+  {
+   "modelo": "Lancair Legacy FG",
+   "ano": 2010,
+   "horas": "130 h",
+   "painel": null,
+   "motor": "210 hp",
+   "horas_motor": null,
+   "destaque": "Apenas 130 horas. Motor de 210 hp."
+  },
+  {
+   "modelo": "R44 Raven II",
+   "ano": 2024,
+   "horas": "390 h",
+   "painel": null,
+   "motor": null,
+   "horas_motor": null,
+   "destaque": "Apenas 390 horas. Fabricação 2024."
+  }
+ ]
+}

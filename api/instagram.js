@@ -1,0 +1,125 @@
+// Agente de atendimento do Direct do Instagram da P.L.A Aviation.
+// Recebe o webhook da Meta (mensagens, respostas a stories, cliques em anúncios e perguntas prontas),
+// espera alguns segundos e responde por regras. Se o Pedro responder antes, não envia nada.
+//
+// Variáveis de ambiente (configuradas pelo Pedro na Vercel; nunca no código):
+//   META_PAGE_TOKEN   token da Página com instagram_manage_messages e pages_messaging
+//   META_APP_SECRET   chave secreta do app pla.app (confere a assinatura do webhook)
+//   META_VERIFY_TOKEN frase combinada para a Meta validar o endereço do webhook
+//   MODO_TESTE        "1" = só responde aos perfis de TESTE_USUARIOS
+//   TESTE_USUARIOS    @ dos perfis de teste, separados por vírgula
+//   AGENTE_ATIVO      "0" desliga o agente sem apagar nada
+import crypto from 'node:crypto';
+import { waitUntil } from '@vercel/functions';
+import {
+  acharAeronave, primeiraResposta, respostaSeguinte, respostaTelefone, respostaPergunta, temTelefone,
+} from './_lib/regras.js';
+
+export const config = { maxDuration: 60 };
+
+const GRAPH = 'https://graph.facebook.com/v25.0';
+const PAGE_ID = '1086526564552557';
+const IG_ID = '17841465942345074';
+const env = (k, d = '') => process.env[k] ?? d;
+
+async function graph(path, {method = 'GET', body} = {}) {
+  const url = `${GRAPH}/${path}${path.includes('?') ? '&' : '?'}access_token=${encodeURIComponent(env('META_PAGE_TOKEN'))}`;
+  const r = await fetch(url, {method, headers: body ? {'Content-Type': 'application/json'} : undefined, body: body ? JSON.stringify(body) : undefined});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error(`Graph ${method} ${path.split('?')[0]}: ${j.error?.message || r.status}`);
+  return j;
+}
+const tentar = async (fn) => { try { return await fn(); } catch (e) { console.warn(e.message); return null; } };
+const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function assinaturaValida(bruto, cabecalho) {
+  const segredo = env('META_APP_SECRET');
+  if (!segredo || !cabecalho) return false;
+  const esperado = 'sha256=' + crypto.createHmac('sha256', segredo).update(bruto).digest('hex');
+  const a = Buffer.from(esperado), b = Buffer.from(cabecalho);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+async function enviar(igsid, texto) {
+  return graph(`${PAGE_ID}/messages`, {method: 'POST', body: {recipient: {id: igsid}, message: {text: texto}, messaging_type: 'RESPONSE'}});
+}
+
+// Últimas mensagens da conversa (mais recente primeiro)
+async function historico(igsid) {
+  const j = await graph(`${PAGE_ID}/conversations?platform=instagram&user_id=${igsid}&fields=messages.limit(25){id,message,from,created_time}`);
+  return j.data?.[0]?.messages?.data ?? [];
+}
+
+async function tratar(ev) {
+  const igsid = ev.sender?.id;
+  if (!igsid || igsid === IG_ID || ev.message?.is_echo) return;
+
+  const perfil = await tentar(() => graph(`${igsid}?fields=name,username`)) || {};
+  if (env('MODO_TESTE') === '1') {
+    const permitidos = env('TESTE_USUARIOS').split(',').map((s) => s.trim().replace(/^@/, '').toLowerCase()).filter(Boolean);
+    if (!permitidos.includes(String(perfil.username || '').toLowerCase())) return;
+  }
+
+  // Pergunta pronta (Ice Breaker) tocada pelo cliente
+  if (ev.postback?.payload) {
+    await esperar(4000 + Math.random() * 4000);
+    const txt = respostaPergunta(ev.postback.payload, perfil.name);
+    if (txt) await enviar(igsid, txt);
+    return;
+  }
+
+  const msg = ev.message;
+  if (!msg) return;
+  const texto = msg.text || '';
+
+  // Atraso para parecer atendimento humano (30 a 50 s)
+  await esperar(30000 + Math.random() * 20000);
+
+  const hist = await historico(igsid);
+  if (!hist.length) return;
+  const ultima = hist[0];
+  // O Pedro (ou outra mensagem da Página) respondeu durante a espera: não envia nada
+  if (ultima.from?.id === IG_ID || ultima.from?.id === PAGE_ID) return;
+  // Chegou mensagem mais nova do cliente: quem responde é o evento dela
+  if (msg.mid && ultima.id && ultima.id !== msg.mid && (ultima.message || '') !== texto) return;
+
+  const dia = Date.now() - 24 * 3600e3;
+  const recentes = hist.filter((m) => new Date(m.created_time).getTime() > dia);
+  const daPagina = recentes.filter((m) => m.from?.id === IG_ID || m.from?.id === PAGE_ID).length;
+  const telefoneAntes = hist.slice(1).some((m) => m.from?.id === igsid && temTelefone(m.message));
+  if (telefoneAntes) return; // lead já capturado: conversa é com o Pedro
+
+  if (temTelefone(texto)) { await enviar(igsid, respostaTelefone({nome: perfil.name})); return; }
+
+  if (daPagina === 0) {
+    // De onde veio: anúncio, story respondido ou a própria mensagem
+    const ref = msg.referral || ev.referral;
+    const anuncio = ref?.ad_id ? await tentar(() => graph(`${ref.ad_id}?fields=name`)) : null;
+    const story = msg.reply_to?.story?.id ? await tentar(() => graph(`${msg.reply_to.story.id}?fields=caption`)) : null;
+    const aeronave = acharAeronave(anuncio?.name, story?.caption, texto);
+    await enviar(igsid, primeiraResposta({nome: perfil.name, aeronave}));
+    return;
+  }
+  if (daPagina === 1) { await enviar(igsid, respostaSeguinte({nome: perfil.name, texto})); return; }
+  // Já houve duas respostas da Página em 24 h: deixa a conversa para o Pedro
+}
+
+export async function GET(request) {
+  const u = new URL(request.url);
+  if (u.searchParams.get('hub.mode') === 'subscribe' && env('META_VERIFY_TOKEN') && u.searchParams.get('hub.verify_token') === env('META_VERIFY_TOKEN')) {
+    return new Response(u.searchParams.get('hub.challenge') || '', {status: 200});
+  }
+  return new Response('ok', {status: 200});
+}
+
+export async function POST(request) {
+  const bruto = await request.text();
+  if (!assinaturaValida(bruto, request.headers.get('x-hub-signature-256'))) return new Response('assinatura inválida', {status: 401});
+  if (env('AGENTE_ATIVO', '1') === '0') return new Response('ok', {status: 200});
+  let corpo;
+  try { corpo = JSON.parse(bruto); } catch { return new Response('ok', {status: 200}); }
+  if (corpo.object !== 'instagram') return new Response('ok', {status: 200});
+  const eventos = (corpo.entry || []).flatMap((e) => e.messaging || []);
+  waitUntil(Promise.all(eventos.map((ev) => tratar(ev).catch((e) => console.error('agente:', e.message)))));
+  return new Response('ok', {status: 200});
+}
