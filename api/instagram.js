@@ -12,7 +12,7 @@
 import crypto from 'node:crypto';
 import { waitUntil } from '@vercel/functions';
 import {
-  acharAeronave, primeiraResposta, respostaSeguinte, respostaTelefone, respostaPergunta, temTelefone,
+  acharAeronave, tratamento, primeiraResposta, respostaSeguinte, respostaTelefone, respostaPergunta, temTelefone,
 } from './_lib/regras.js';
 
 export const config = { maxDuration: 60 };
@@ -48,6 +48,19 @@ async function enviar(igsid, texto) {
 async function historico(igsid) {
   const j = await graph(`${PAGE_ID}/conversations?platform=instagram&user_id=${igsid}&fields=messages.limit(25){id,message,from,created_time}`);
   return j.data?.[0]?.messages?.data ?? [];
+}
+
+// Ponte para o agente do WhatsApp: registra o lead e manda a mensagem modelo no WhatsApp de vendas
+async function passarParaWhatsApp({telefone, nome, usuario, aeronave}) {
+  const segredo = env('LEADS_SECRET');
+  if (!segredo) { console.log('agente: ponte WhatsApp desligada (sem LEADS_SECRET)'); return; }
+  const tel = String(telefone || '').match(/\+?[\d\s().-]{10,}/)?.[0] || telefone;
+  const url = env('WHATSAPP_LEADS_URL', 'https://agente-whatsapp-gray.vercel.app/api/leads/instagram');
+  const r = await fetch(url, {
+    method: 'POST', headers: {'Content-Type': 'application/json', 'x-pla-leads-secret': segredo},
+    body: JSON.stringify({telefone: tel, nome, usuario, tratamento: tratamento(nome), aeronave: aeronave && !aeronave.ambiguo ? `${aeronave.modelo} ${aeronave.ano}` : aeronave?.modelo || ''}),
+  }).then((x) => x.json()).catch((e) => ({error: e.message}));
+  console.log('agente: ponte WhatsApp', r.enviado ? 'mensagem enviada' : `não enviou (${r.motivo || r.error || 'erro'})`);
 }
 
 async function tratar(ev) {
@@ -94,7 +107,14 @@ async function tratar(ev) {
   const anteriores = iUltPagina === -1 ? [] : recentes.slice(iUltPagina);
   if (anteriores.some((m) => !ehPagina(m) && temTelefone(m.message))) { console.log('agente: pulou, lead já mandou telefone antes'); return; }
 
-  if (temTelefone(texto) || pendentes.some((m) => temTelefone(m.message))) { await enviar(igsid, respostaTelefone({nome: perfil.name})); console.log('agente: respondeu telefone'); return; }
+  if (temTelefone(texto) || pendentes.some((m) => temTelefone(m.message))) {
+    await enviar(igsid, respostaTelefone({nome: perfil.name}));
+    console.log('agente: respondeu telefone');
+    const comTel = [texto, ...pendentes.map((m) => m.message)].find((t) => temTelefone(t));
+    const aeronave = acharAeronave(...recentes.map((m) => m.message));
+    await passarParaWhatsApp({telefone: comTel, nome: perfil.name, usuario: perfil.username, aeronave});
+    return;
+  }
 
   if (daPagina === 0) {
     // De onde veio: anúncio, story respondido ou a própria mensagem
