@@ -54,6 +54,7 @@ async function tratar(ev) {
   const igsid = ev.sender?.id;
   if (!igsid || igsid === IG_ID || ev.message?.is_echo) return;
 
+  console.log('agente: evento', ev.postback ? 'postback' : ev.message?.reply_to?.story ? 'resposta a story' : (ev.message?.referral || ev.referral) ? 'anúncio' : 'mensagem');
   const perfil = await tentar(() => graph(`${igsid}?fields=name,username`)) || {};
   if (env('MODO_TESTE') === '1') {
     const permitidos = env('TESTE_USUARIOS').split(',').map((s) => s.trim().replace(/^@/, '').toLowerCase()).filter(Boolean);
@@ -76,20 +77,20 @@ async function tratar(ev) {
   await esperar(30000 + Math.random() * 20000);
 
   const hist = await historico(igsid);
-  if (!hist.length) return;
+  if (!hist.length) { console.log('agente: histórico vazio'); return; }
   const ultima = hist[0];
   // O Pedro (ou outra mensagem da Página) respondeu durante a espera: não envia nada
-  if (ultima.from?.id === IG_ID || ultima.from?.id === PAGE_ID) return;
+  if (ultima.from?.id === IG_ID || ultima.from?.id === PAGE_ID) { console.log('agente: pulou, a Página já respondeu durante a espera'); return; }
   // Chegou mensagem mais nova do cliente: quem responde é o evento dela
-  if (msg.mid && ultima.id && ultima.id !== msg.mid && (ultima.message || '') !== texto) return;
+  if (msg.mid && ultima.id && ultima.id !== msg.mid && (ultima.message || '') !== texto) { console.log('agente: pulou, chegou mensagem mais nova'); return; }
 
   const dia = Date.now() - 24 * 3600e3;
   const recentes = hist.filter((m) => new Date(m.created_time).getTime() > dia);
   const daPagina = recentes.filter((m) => m.from?.id === IG_ID || m.from?.id === PAGE_ID).length;
   const telefoneAntes = hist.slice(1).some((m) => m.from?.id === igsid && temTelefone(m.message));
-  if (telefoneAntes) return; // lead já capturado: conversa é com o Pedro
+  if (telefoneAntes) { console.log('agente: pulou, lead já mandou telefone antes'); return; }
 
-  if (temTelefone(texto)) { await enviar(igsid, respostaTelefone({nome: perfil.name})); return; }
+  if (temTelefone(texto)) { await enviar(igsid, respostaTelefone({nome: perfil.name})); console.log('agente: respondeu telefone'); return; }
 
   if (daPagina === 0) {
     // De onde veio: anúncio, story respondido ou a própria mensagem
@@ -98,9 +99,11 @@ async function tratar(ev) {
     const story = msg.reply_to?.story?.id ? await tentar(() => graph(`${msg.reply_to.story.id}?fields=caption`)) : null;
     const aeronave = acharAeronave(anuncio?.name, story?.caption, texto);
     await enviar(igsid, primeiraResposta({nome: perfil.name, aeronave}));
+    console.log('agente: primeira resposta', aeronave ? (aeronave.modelo + ' ' + (aeronave.ano || '')) : 'sem aeronave');
     return;
   }
-  if (daPagina === 1) { await enviar(igsid, respostaSeguinte({nome: perfil.name, texto})); return; }
+  if (daPagina === 1) { await enviar(igsid, respostaSeguinte({nome: perfil.name, texto})); console.log('agente: segunda resposta'); return; }
+  console.log('agente: pulou, já houve', daPagina, 'respostas da Página em 24 h');
   // Já houve duas respostas da Página em 24 h: deixa a conversa para o Pedro
 }
 
