@@ -86,10 +86,11 @@ export function primeiraResposta({nome, aeronave}) {
 
 export function respostaSeguinte({nome, texto}) {
   const t = tratamento(nome);
-  if (PRECO.test(texto)) return `${t}, os valores eu te passo pelo WhatsApp junto com a ficha completa e as fotos. ${PEDIDO_WPP}`;
-  if (TROCA.test(texto)) return `${t}, algumas aeronaves aceitam troca e cada caso é avaliado. Me conta o que você tem para a troca e ${PEDIDO_WPP.charAt(0).toLowerCase() + PEDIDO_WPP.slice(1)}`;
-  if (FINANC.test(texto)) return `${t}, sobre condições de pagamento a gente conversa direitinho pelo WhatsApp. ${PEDIDO_WPP}`;
-  return `${t}, para te atender melhor e mandar tudo certinho, ${PEDIDO_WPP.charAt(0).toLowerCase() + PEDIDO_WPP.slice(1)} Se preferir seguir por aqui, o Pedro te responde em breve.`;
+  const oi = `Olá, ${t}! ✈️ Obrigado pelo contato com a P.L.A Aviation.`;
+  if (PRECO.test(texto)) return `${oi}\n\nOs valores eu te passo pelo WhatsApp junto com a ficha completa e as fotos. ${PEDIDO_WPP}`;
+  if (TROCA.test(texto)) return `${oi}\n\nAlgumas aeronaves aceitam troca e cada caso é avaliado. Me conta o que você tem para a troca e ${PEDIDO_WPP.charAt(0).toLowerCase() + PEDIDO_WPP.slice(1)}`;
+  if (FINANC.test(texto)) return `${oi}\n\nSobre condições de pagamento a gente conversa direitinho pelo WhatsApp. ${PEDIDO_WPP}`;
+  return `${oi}\n\nPara te atender melhor e mandar tudo certinho, ${PEDIDO_WPP.charAt(0).toLowerCase() + PEDIDO_WPP.slice(1)} Se preferir seguir por aqui, o Pedro te responde em breve.`;
 }
 
 export function respostaTelefone({nome}) {
