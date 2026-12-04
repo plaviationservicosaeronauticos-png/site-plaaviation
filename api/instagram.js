@@ -104,8 +104,21 @@ async function tratar(ev) {
   // Já houve duas respostas da Página em 24 h: deixa a conversa para o Pedro
 }
 
+// Diagnóstico sem segredos: tipo do token, página, validade e permissões (nunca mostra o token)
+async function diagnostico() {
+  const tok = env('META_PAGE_TOKEN'), app = `974737002032120|${env('META_APP_SECRET')}`;
+  const out = {token_configurado: !!tok, app_secret_configurado: !!env('META_APP_SECRET'), verify_configurado: !!env('META_VERIFY_TOKEN'), modo_teste: env('MODO_TESTE') === '1', usuarios_teste: env('TESTE_USUARIOS') ? env('TESTE_USUARIOS').split(',').length : 0};
+  if (tok && env('META_APP_SECRET')) {
+    const r = await fetch(`${GRAPH}/debug_token?input_token=${encodeURIComponent(tok)}&access_token=${encodeURIComponent(app)}`).then((x) => x.json()).catch(() => ({}));
+    const d = r.data || {};
+    out.token = {valido: d.is_valid, tipo: d.type, pagina: d.profile_id, expira: d.expires_at === 0 ? 'nunca' : d.expires_at ? new Date(d.expires_at * 1000).toISOString() : null, permissoes: d.scopes, erro: r.error?.message || d.error?.message};
+  }
+  return out;
+}
+
 export async function GET(request) {
   const u = new URL(request.url);
+  if (u.searchParams.get('diag') === '1') return Response.json(await diagnostico());
   if (u.searchParams.get('hub.mode') === 'subscribe' && env('META_VERIFY_TOKEN') && u.searchParams.get('hub.verify_token') === env('META_VERIFY_TOKEN')) {
     return new Response(u.searchParams.get('hub.challenge') || '', {status: 200});
   }
