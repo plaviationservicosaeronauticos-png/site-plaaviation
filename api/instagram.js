@@ -87,7 +87,7 @@ async function tratar(ev) {
   const dia = Date.now() - 24 * 3600e3;
   const recentes = hist.filter((m) => new Date(m.created_time).getTime() > dia);
   const daPagina = recentes.filter((m) => m.from?.id === IG_ID || m.from?.id === PAGE_ID).length;
-  const telefoneAntes = hist.slice(1).some((m) => m.from?.id === igsid && temTelefone(m.message));
+  const telefoneAntes = recentes.filter((m) => m.id !== ultima.id).some((m) => m.from?.id !== IG_ID && m.from?.id !== PAGE_ID && temTelefone(m.message));
   if (telefoneAntes) { console.log('agente: pulou, lead já mandou telefone antes'); return; }
 
   if (temTelefone(texto)) { await enviar(igsid, respostaTelefone({nome: perfil.name})); console.log('agente: respondeu telefone'); return; }
