@@ -3,8 +3,33 @@ export const categories = [
     name: "Helicópteros",
     aircraft: [
       {
+        id: 127,
+        name: "Robinson R44 Raven II 2024",
+        images: [
+          "/image/novos2/f_r44_raven_ii_2024_ext.jpg",
+          "/image/novos2/f_r44_raven_ii_2024_pan.jpg",
+          "/image/novos2/f_r44_raven_ii_2024_int.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "4",
+          year: "2024",
+          hour: "390 h",
+        },
+        characteristics: [
+          "Fabricação 2024, apenas 390 horas totais",
+          "4 assentos em couro bege",
+          "4 fones Bose",
+          "Guardado em hangar"
+        ],
+        itens: [
+          "GPS/COM/NAV Garmin"
+        ],
+        options: [],
+      },
+      {
         id: 101,
-        name: "Robinson R44 Raven II",
+        name: "Robinson R44 Raven II 2018",
         images: [
           "/image/novos2/f_r44_raven_ii_2018_ext.jpg",
           "/image/novos2/f_r44_raven_ii_2018_pan.jpg",
@@ -17,7 +42,7 @@ export const categories = [
           hour: "740 h",
         },
         characteristics: [
-          "Único dono e apenas 740 horas totais",
+          "Segundo dono e apenas 740 horas totais",
           "Ar-condicionado",
           "Assentos em couro bege",
           "Pintura metálica personalizada",
@@ -34,60 +59,6 @@ export const categories = [
           "Extintor de incêndio"
         ],
         options: [],
-      },
-      {
-        id: 1,
-        name: "ROBINSON R44",
-        images: [
-          "/image/ROBINSONR446.jpeg",
-          "/image/ROBINSONR441.jpeg",
-          "/image/ROBINSONR442.jpeg",
-          "/image/ROBINSONR443.jpeg",
-          "/image/ROBINSONR444.jpeg",
-          "/image/ROBINSONR445.jpeg",
-        ],
-        price: "",
-        specs: {
-          passengers: "3",
-          year: "2018",
-          hour: "680",
-        },
-        characteristics: [""],
-        itens: [
-          "Sistema de Comando Hidraulico",
-          "Tanques de Combustível Resistentes a Impacto (Principal e Auxiliar)",
-          "Aquecimento e Desembaçamento da Cabine",
-          "Detector de Monóxido de Carbono",
-          "VHF Garmin GTR 225B (COM1)",
-          "Indicador Digital de Temperatura Externa e de Voltagem",
-          "Horímetro (ativado pelo coletivo)",
-          "Amperímetro",
-          "Janelas e Para-brisa Fumê",
-          "Bagageiro Debaixo dos Quatro Assentos",
-          "Farol de Pouso Duplo HID",
-          "Luzes de Iluminação do Painel e Mapas",
-          "Adaptador para reboque",
-          "Rodas Removíveis para Locomoção no Solo",
-          "Mala de Documentos",
-        ],
-        options: [
-          "Ar Condicionado",
-          "Assentos em Couro Bege",
-          "Pintura Metálica Personalizada",
-          "Extintor de Incêndio",
-          "Janelas Tipo Bolha (4)",
-          "Strobe Light Branco",
-          "Painel de Áudio Garmin GMA 350H",
-          "GPS/COM/NAV Garmin GTN 750 (COM2)",
-          "Transponder Garmin GTX 335 Mod S ADS-B Out",
-          "PFD/MFD Garmin G500H",
-          "Piloto Automático Genesys HeliSAS",
-          "Relógio Digital",
-          "Altímetro em Milibares",
-          "Bússola Vertical",
-          "Fones Bose A20 com Bluetooth",
-          "Portas USB (2)",
-        ],
       },
     ],
   },
@@ -554,6 +525,40 @@ export const categories = [
           "ADS-B",
           "Speed brakes e degelo de hélice",
           "Hélice Hartzell tripá"
+        ],
+        options: [],
+      },
+      {
+        id: 128,
+        name: "Piper Saratoga II TC",
+        images: [
+          "/image/novos2/f_saratoga_ii_tc_2007_ext.jpg",
+          "/image/novos2/f_saratoga_ii_tc_2007_pan.jpg",
+          "/image/novos2/f_saratoga_ii_tc_2007_int.jpg",
+          "/image/novos2/f_saratoga_ii_tc_2007_int2.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "6",
+          year: "2007",
+          hour: "3.550 h",
+        },
+        characteristics: [
+          "Motor rebuilt instalado em abril/2023, 1.461 h disponíveis",
+          "Turbo, trem retrátil, 6 lugares em configuração club",
+          "Ar-condicionado",
+          "Pintura nova (2026)",
+          "Interior novo em couro",
+          "Sempre hangarada"
+        ],
+        itens: [
+          "PFD/MFD Avidyne",
+          "2x Garmin GNS 430",
+          "Transponder Garmin GTX 330",
+          "Piloto automático S-Tec Fifty Five X",
+          "Áudio Garmin GMA 340",
+          "ADF Bendix King KR 87",
+          "Hélice Hartzell, 1.861 h disponíveis"
         ],
         options: [],
       },
