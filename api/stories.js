@@ -88,8 +88,20 @@ async function statusAcesso() {
   };
 }
 
+// Os cards ficam copiados no próprio site (public/stories/<ID>.jpg): é o endereço que o
+// Instagram baixa. Se um card novo entrou na lista do Drive e ainda não foi copiado para o
+// site, cai no proxy ?img= (que só funciona se o arquivo do Drive estiver público).
+async function urlDoCard(id) {
+  const fixo = `${SITE}/stories/${encodeURIComponent(id)}.jpg`;
+  try {
+    const r = await fetch(fixo, {method: 'HEAD'});
+    if (r.ok && (r.headers.get('content-type') || '').startsWith('image/')) return fixo;
+  } catch (e) { /* usa o proxy */ }
+  return `${SITE}/api/stories?img=${encodeURIComponent(id)}`;
+}
+
 async function publicarUm(a) {
-  const image_url = `${SITE}/api/stories?img=${encodeURIComponent(a.id)}`;
+  const image_url = await urlDoCard(a.id);
   const c = await graph(`${IG_ID}/media`, {method: 'POST', params: {image_url, media_type: 'STORIES'}});
   for (let i = 0; i < 12; i++) { // até ~24 s esperando o Instagram processar
     const s = await graph(c.id, {params: {fields: 'status_code'}});
@@ -139,7 +151,7 @@ export async function GET(request) {
         : env('STORIES_ATIVO') !== '1' ? 'STORIES_ATIVO não está em 1 (modo teste)'
         : !segredo ? 'CRON_SECRET não configurado' : 'chamada sem o segredo do cron';
       console.log(`[stories] SIMULAÇÃO ${dia} (${motivo}):`, escolhidas.map((a) => a.modelo).join(' · '));
-      return json({modo: 'simulação', motivo, dia, total_na_lista: lista.length, aeronaves: escolhidas.map((a) => ({modelo: a.modelo, imagem: `${SITE}/api/stories?img=${a.id}`})), acesso});
+      return json({modo: 'simulação', motivo, dia, total_na_lista: lista.length, aeronaves: await Promise.all(escolhidas.map(async (a) => ({modelo: a.modelo, imagem: await urlDoCard(a.id)}))), acesso});
     }
 
     if (acesso && !acesso.pode_publicar_no_instagram) throw new Error('o token não tem a permissão instagram_content_publish');
