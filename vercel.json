@@ -4,5 +4,11 @@
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/stories",
+      "schedule": "0 10 * * *"
+    }
   ]
 }
