@@ -29,7 +29,7 @@ const APP_ID = '974737002032120';
 const INICIO = '2026-12-07';
 const SITE = 'https://www.plaaviation.com.br';
 const env = (k, d = '') => process.env[k] ?? d;
-const LISTA_ID = () => env('STORIES_LISTA_ID', '1Q7OIOuQL5DtOqAQ7-LtErgzcWCNMxSAe');
+const LISTA_ID = () => env('STORIES_LISTA_ID', '1sMZTSSMaCmJbHWy0jfsEdUO_n9xpWx-d');
 const POR_DIA = () => Math.max(1, Number(env('STORIES_POR_DIA', '5')) || 5);
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 const json = (obj, status = 200) => new Response(JSON.stringify(obj, null, 2), {status, headers: {'Content-Type': 'application/json; charset=utf-8'}});
