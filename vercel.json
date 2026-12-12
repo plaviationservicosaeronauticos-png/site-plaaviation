@@ -7,8 +7,12 @@
   ],
   "crons": [
     {
-      "path": "/api/stories",
+      "path": "/api/stories?lote=1",
       "schedule": "0 10 * * *"
+    },
+    {
+      "path": "/api/stories?lote=2",
+      "schedule": "30 15 * * *"
     }
   ]
 }

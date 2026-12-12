@@ -1,6 +1,7 @@
 // Robô de stories diários do Instagram da P.L.A Aviation (@p.l.a.aviation).
-// Todo dia (cron da Vercel, ~07:00 de Brasília) publica 5 stories, em rodízio, a partir da MESMA lista
-// usada no Status do WhatsApp (Rodizio_Status_WhatsApp.txt no Google Drive).
+// Todo dia publica 2 lotes de 5 stories (cron da Vercel: 07:00 e 12:30 de Brasília), em rodízio,
+// a partir da MESMA lista usada no Status do WhatsApp (Rodizio_Status_WhatsApp.txt no Google Drive).
+// O lote 2 são as 5 aeronaves seguintes às do lote 1; o dia seguinte continua de onde o lote 2 parou.
 //
 // Arquivo separado do agente do Direct (api/instagram.js) de propósito: um não mexe no outro.
 //
@@ -10,11 +11,12 @@
 //   CRON_SECRET       segredo que a Vercel manda no cron; sem ele, nada é publicado de verdade
 //   STORIES_ATIVO     "1" publica de verdade; qualquer outro valor = só simula (padrão)
 //   STORIES_LISTA_ID  (opcional) ID do arquivo da lista no Drive
-//   STORIES_POR_DIA   (opcional) padrão 5
+//   STORIES_POR_DIA   (opcional) stories POR LOTE, padrão 5 (são 2 lotes por dia)
 //
 // Rotas:
 //   GET /api/stories              → cron (publica se STORIES_ATIVO=1 e o segredo bater; senão simula)
-//   GET /api/stories?simular=1    → mostra as aeronaves do dia, sem publicar
+//   GET /api/stories?lote=1|2     → cron (lote 1 = 07:00, lote 2 = 12:30); sem lote, decide pela hora de Brasília
+//   GET /api/stories?simular=1    → mostra os 2 lotes do dia, sem publicar
 //   GET /api/stories?dia=2026-12-20&simular=1 → simula outro dia
 //   GET /api/stories?status=1     → validade do acesso à Meta (para avisar antes de vencer)
 //   GET /api/stories?img=<ID>     → serve a imagem do card (só IDs que estão na lista)
@@ -52,13 +54,19 @@ function hojeSP() {
   return new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Sao_Paulo'}).format(new Date()); // AAAA-MM-DD
 }
 
-// mesma conta da tarefa do Status do WhatsApp: início = (dias desde 2026-12-07 × 5) mod N
-function doDia(lista, dia) {
+// 2 lotes por dia: início = (dias desde 2026-12-07 × 10 + (lote − 1) × 5) mod N
+// (o Status do WhatsApp continua na conta própria dele: dias × 5)
+const LOTES = 2;
+function loteAgora() {
+  const h = Number(new Intl.DateTimeFormat('en-GB', {timeZone: 'America/Sao_Paulo', hour: '2-digit', hour12: false}).format(new Date()));
+  return h < 10 ? 1 : 2;
+}
+function doDia(lista, dia, lote = 1) {
   const n = lista.length;
   if (!n) return [];
   const d = Math.round((Date.parse(`${dia}T12:00:00Z`) - Date.parse(`${INICIO}T12:00:00Z`)) / 86400000);
   const qtd = Math.min(POR_DIA(), n);
-  const inicio = (((d * qtd) % n) + n) % n;
+  const inicio = (((d * qtd * LOTES + (lote - 1) * qtd) % n) + n) % n;
   return Array.from({length: qtd}, (_, i) => lista[(inicio + i) % n]);
 }
 
@@ -138,7 +146,8 @@ export async function GET(request) {
 
     const dia = /^\d{4}-\d{2}-\d{2}$/.test(q.get('dia') || '') ? q.get('dia') : hojeSP();
     const lista = await lerLista();
-    const escolhidas = doDia(lista, dia);
+    const lote = ['1', '2'].includes(q.get('lote')) ? Number(q.get('lote')) : loteAgora();
+    const escolhidas = doDia(lista, dia, lote);
     const segredo = env('CRON_SECRET');
     const doCron = !!segredo && request.headers.get('authorization') === `Bearer ${segredo}`;
     const real = env('STORIES_ATIVO') === '1' && doCron && !q.get('simular') && !q.get('dia');
@@ -150,8 +159,9 @@ export async function GET(request) {
       const motivo = q.get('simular') || q.get('dia') ? 'simulação pedida'
         : env('STORIES_ATIVO') !== '1' ? 'STORIES_ATIVO não está em 1 (modo teste)'
         : !segredo ? 'CRON_SECRET não configurado' : 'chamada sem o segredo do cron';
-      console.log(`[stories] SIMULAÇÃO ${dia} (${motivo}):`, escolhidas.map((a) => a.modelo).join(' · '));
-      return json({modo: 'simulação', motivo, dia, total_na_lista: lista.length, aeronaves: await Promise.all(escolhidas.map(async (a) => ({modelo: a.modelo, imagem: await urlDoCard(a.id)}))), acesso});
+      const ver = async (l) => Promise.all(doDia(lista, dia, l).map(async (a) => ({modelo: a.modelo, imagem: await urlDoCard(a.id)})));
+      console.log(`[stories] SIMULAÇÃO ${dia} lote ${lote} (${motivo}):`, escolhidas.map((a) => a.modelo).join(' · '));
+      return json({modo: 'simulação', motivo, dia, total_na_lista: lista.length, lote_1_0700: await ver(1), lote_2_1230: await ver(2), acesso});
     }
 
     if (acesso && !acesso.pode_publicar_no_instagram) throw new Error('o token não tem a permissão instagram_content_publish');
@@ -160,9 +170,9 @@ export async function GET(request) {
       catch (e) { return {modelo: a.modelo, ok: false, erro: e.message}; }
     }));
     const falhas = resultado.filter((r) => !r.ok);
-    console.log(`[stories] PUBLICADO ${dia}: ${resultado.length - falhas.length}/${resultado.length}`, JSON.stringify(resultado));
+    console.log(`[stories] PUBLICADO ${dia} lote ${lote}: ${resultado.length - falhas.length}/${resultado.length}`, JSON.stringify(resultado));
     if (falhas.length) console.error('[stories] falhas:', JSON.stringify(falhas));
-    return json({modo: 'publicado', dia, resultado, acesso}, falhas.length === resultado.length ? 500 : 200);
+    return json({modo: 'publicado', dia, lote, resultado, acesso}, falhas.length === resultado.length ? 500 : 200);
   } catch (e) {
     console.error('[stories] erro:', e.message);
     return json({erro: e.message}, 500);
