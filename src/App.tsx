@@ -11,11 +11,13 @@ import Inventory from './components/Inventory';
 import Advertise from './components/Advertise';
 import Admin from './components/Admin';
 import Services from './components/Services';
+import ContadorVisitas from './components/ContadorVisitas';
 
 export default function App() {
   return (
     <Router>
       <div className="min-h-screen">
+        <ContadorVisitas />
         <Navbar />
         <Routes>
           <Route path="/" element={
