@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Calculator } from 'lucide-react';
 import homeImg from '/image/home.jpg';
 import { useNavigate } from 'react-router-dom';
 
@@ -49,6 +49,7 @@ export default function Hero() {
             Descubra conforto e sofisticação inigualáveis ​​na aviação privada. Sua jornada começa conosco.
           </motion.p>
           
+          <div className="flex flex-wrap gap-4">
           <motion.button
             className="bg-white text-black px-8 py-4 rounded-full font-semibold flex items-center space-x-2 hover:bg-gray-100 transition-colors"
             whileHover={{ scale: 1.05 }}
@@ -58,6 +59,16 @@ export default function Hero() {
             <span>Veja nosso estoque</span>
             <ArrowRight className="w-5 h-5" />
           </motion.button>
+          <motion.button
+            className="bg-[#A62116] text-white px-8 py-4 rounded-full font-semibold flex items-center space-x-2 hover:bg-[#8c1b12] transition-colors"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => navigate('/simulador')}
+          >
+            <Calculator className="w-5 h-5" />
+            <span>Simule sua missão</span>
+          </motion.button>
+          </div>
         </motion.div>
       </div>
     </section>

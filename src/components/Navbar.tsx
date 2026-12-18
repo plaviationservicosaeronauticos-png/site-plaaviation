@@ -1,15 +1,17 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plane, ChevronDown, HeaterIcon as Helicopter, Wrench, Calculator } from 'lucide-react';
+import { Plane, ChevronDown, HeaterIcon as Helicopter, Wrench, Calculator, Menu, X } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { categories } from '../data/aircraft';
 
 export default function Navbar() {
   const [showAircraftMenu, setShowAircraftMenu] = useState(false);
   const [showHelicopterMenu, setShowHelicopterMenu] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const navigate = useNavigate();
 
   const handleCategoryClick = (category: string) => {
+    setMobileOpen(false);
     navigate(`/inventory?category=${encodeURIComponent(category)}`);
   };
 
@@ -119,10 +121,48 @@ export default function Navbar() {
               <Calculator className="w-5 h-5" />
               <span>Simulador</span>
             </Link>
-            <NavLink href="#about">Sobre</NavLink>
-            <NavLink href="#contact">Contato</NavLink>
+            <NavLink href="/#about">Sobre</NavLink>
+            <NavLink href="/#contact">Contato</NavLink>
           </div>
+
+          <button
+            type="button"
+            className="md:hidden text-white p-2 -mr-2"
+            aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
+            onClick={() => setMobileOpen(!mobileOpen)}
+          >
+            {mobileOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
+          </button>
         </div>
+
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="md:hidden overflow-hidden"
+            >
+              <div className="mt-4 rounded-xl bg-black/90 p-4 flex flex-col gap-1 text-white">
+                <Link to="/simulador" onClick={() => setMobileOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-3 font-semibold bg-[#A62116]">
+                  <Calculator className="w-5 h-5" />Simulador de missão
+                </Link>
+                <p className="px-3 pt-3 pb-1 text-xs uppercase tracking-wider text-white/50">Aviões à venda</p>
+                {aircraftCategories.map((category, index) => (
+                  <button key={index} onClick={() => handleCategoryClick(category.name)} className="text-left px-3 py-2 rounded-lg hover:bg-white/10">{category.name}</button>
+                ))}
+                {helicopterCategories.length > 0 && <p className="px-3 pt-3 pb-1 text-xs uppercase tracking-wider text-white/50">Helicópteros à venda</p>}
+                {helicopterCategories.map((category, index) => (
+                  <button key={index} onClick={() => handleCategoryClick(category.name)} className="text-left px-3 py-2 rounded-lg hover:bg-white/10">{category.name}</button>
+                ))}
+                <div className="border-t border-white/10 my-2" />
+                <Link to="/services" onClick={() => setMobileOpen(false)} className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10"><Wrench className="w-5 h-5" />Serviços</Link>
+                <a href="/#about" onClick={() => setMobileOpen(false)} className="px-3 py-2 rounded-lg hover:bg-white/10">Sobre</a>
+                <a href="/#contact" onClick={() => setMobileOpen(false)} className="px-3 py-2 rounded-lg hover:bg-white/10">Contato</a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </motion.nav>
   );
