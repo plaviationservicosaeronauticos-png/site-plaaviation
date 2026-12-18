@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plane, ChevronDown, HeaterIcon as Helicopter, Wrench } from 'lucide-react';
+import { Plane, ChevronDown, HeaterIcon as Helicopter, Wrench, Calculator } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { categories } from '../data/aircraft';
 
@@ -111,6 +111,13 @@ export default function Navbar() {
             >
               <Wrench className="w-5 h-5" />
               <span>Serviços</span>
+            </Link>
+            <Link
+              to="/simulador"
+              className="flex items-center gap-2 text-white hover:text-gray-300 transition-colors"
+            >
+              <Calculator className="w-5 h-5" />
+              <span>Simulador</span>
             </Link>
             <NavLink href="#about">Sobre</NavLink>
             <NavLink href="#contact">Contato</NavLink>

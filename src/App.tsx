@@ -11,6 +11,7 @@ import Inventory from './components/Inventory';
 import Advertise from './components/Advertise';
 import Admin from './components/Admin';
 import Services from './components/Services';
+import Simulador from './components/Simulador';
 import ContadorVisitas from './components/ContadorVisitas';
 
 export default function App() {
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="/aircraft/:id" element={<AircraftDetails />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/simulador" element={<Simulador />} />
         </Routes>
       </div>
     </Router>
