@@ -1007,6 +1007,40 @@ export const categories = [
         ],
         options: [],
       },
+      {
+        id: 129,
+        name: "Beechcraft Baron G58",
+        images: [
+          "/image/novos2/f_baron_g58_2011_ext.jpg",
+          "/image/novos2/f_baron_g58_2011_pan.jpg",
+          "/image/novos2/f_baron_g58_2011_int.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "6",
+          year: "2011",
+          hour: "3.130 h",
+        },
+        characteristics: [
+          "Importado zero de fábrica, apenas 2 donos",
+          "Motores Continental IO-550 com 1.160 h disponíveis",
+          "Hélices Hartzell Scimitar com 1.615 h disponíveis",
+          "Interior novo 2026",
+          "Sem histórico de acidentes, sempre hangarado",
+          "Cadernetas desde zero"
+        ],
+        itens: [
+          "Garmin G1000",
+          "Piloto automático GFC 700",
+          "Synthetic Vision",
+          "ChartView",
+          "XM",
+          "TCAS 40 milhas com ADS-B",
+          "Ar-condicionado",
+          "Tanques grandes (cerca de 7 h de autonomia)"
+        ],
+        options: [],
+      },
     ],
   },
   {
@@ -1065,6 +1099,44 @@ export const categories = [
   {
     name: "Turbo Hélice",
     aircraft: [
+      {
+        id: 130,
+        name: "Beechcraft King Air C90A",
+        images: [
+          "/image/novos2/f_king_air_c90a_1999_ext.jpg",
+          "/image/novos2/f_king_air_c90a_1999_pan.jpg",
+          "/image/novos2/f_king_air_c90a_1999_int.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "7",
+          year: "1999",
+          hour: "8.400 h",
+        },
+        characteristics: [
+          "2.500 h disponíveis nos motores PT6A-21",
+          "Pintura e interior novos",
+          "Homologado para piloto + 7 passageiros, com banheiro",
+          "Revisão do trem de pouso feita nos EUA (03/2024)",
+          "Cadernetas americanas e brasileiras desde novo",
+          "Pronto para trabalho"
+        ],
+        itens: [
+          "Collins Pro Line II digital",
+          "Garmin GTN 725",
+          "TCAS Garmin 40 milhas",
+          "TAWS-B",
+          "ADS-B",
+          "Radar meteorológico RDR 2000",
+          "Radar altímetro",
+          "Piloto automático Collins APS-65H",
+          "Ar-condicionado",
+          "Luzes LED Whelen",
+          "Freios Parker Hannifin",
+          "Escapamentos Frakes"
+        ],
+        options: [],
+      },
       {
         id: 123,
         name: "Beechcraft King Air C90A",

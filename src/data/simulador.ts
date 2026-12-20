@@ -104,8 +104,10 @@ export interface ItemEstoque {
 export const ESTOQUE: ItemEstoque[] = [
   { slug: 'phenom-100ev-2018', titulo: 'Phenom 100EV 2018', modelo: 'phenom100', preco: 30500000, moeda: 'BRL', siteId: 125 },
   { slug: 'king-air-200-1980', titulo: 'King Air 200 1980', modelo: 'kingair-200', preco: 15000000, moeda: 'BRL', siteId: 124 },
+  { slug: 'king-air-c90a-1999', titulo: 'King Air C90A 1999', modelo: 'kingair-c90', preco: 2280000, moeda: 'USD', siteId: 130 },
   { slug: 'king-air-c90a-1990', titulo: 'King Air C90A 1990', modelo: 'kingair-c90', preco: 2500000, moeda: 'USD', siteId: 123 },
   { slug: 'baron-g58-2008', titulo: 'Baron G58 2008', modelo: 'baron-g58', preco: 6200000, moeda: 'BRL', siteId: 119 },
+  { slug: 'baron-g58-2011', titulo: 'Baron G58 2011', modelo: 'baron-g58', preco: 6680000, moeda: 'BRL', siteId: 129 },
   { slug: 'baron-58-jaguar-2000', titulo: 'Baron 58 2000', modelo: 'baron-58', preco: 4500000, moeda: 'BRL', siteId: 120 },
   { slug: 'seneca-v-2011', titulo: 'Seneca V 2011', modelo: 'seneca-v', preco: 5300000, moeda: 'BRL', siteId: 122 },
   { slug: 'seneca-v-2008', titulo: 'Seneca V 2008', modelo: 'seneca-v', preco: 4500000, moeda: 'BRL' },
