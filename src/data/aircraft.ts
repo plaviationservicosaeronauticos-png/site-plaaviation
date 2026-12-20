@@ -910,7 +910,7 @@ export const categories = [
     aircraft: [
       {
         id: 119,
-        name: "Beechcraft Baron G58",
+        name: "Beechcraft Baron G58 2008",
         images: [
           "/image/novos2/f_baron_g58_2008_ext.jpg",
           "/image/novos2/f_baron_g58_2008_pan.jpg",
@@ -1009,7 +1009,7 @@ export const categories = [
       },
       {
         id: 129,
-        name: "Beechcraft Baron G58",
+        name: "Beechcraft Baron G58 2011",
         images: [
           "/image/novos2/f_baron_g58_2011_ext.jpg",
           "/image/novos2/f_baron_g58_2011_pan.jpg",
@@ -1101,7 +1101,7 @@ export const categories = [
     aircraft: [
       {
         id: 130,
-        name: "Beechcraft King Air C90A",
+        name: "Beechcraft King Air C90A 1999",
         images: [
           "/image/novos2/f_king_air_c90a_1999_ext.jpg",
           "/image/novos2/f_king_air_c90a_1999_pan.jpg",
@@ -1139,7 +1139,7 @@ export const categories = [
       },
       {
         id: 123,
-        name: "Beechcraft King Air C90A",
+        name: "Beechcraft King Air C90A 1990",
         images: [
           "/image/novos2/f_king_air_c90a_1990_ext.jpg",
           "/image/novos2/f_king_air_c90a_1990_pan.jpg",
