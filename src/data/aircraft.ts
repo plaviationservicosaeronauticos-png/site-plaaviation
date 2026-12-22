@@ -1041,6 +1041,38 @@ export const categories = [
         ],
         options: [],
       },
+      {
+        id: 131,
+        name: "Piper Seneca V 2009",
+        images: [
+          "/image/novos2/f_seneca_v_2009_ext.jpg",
+          "/image/novos2/f_seneca_v_2009_pan.jpg",
+          "/image/novos2/f_seneca_v_2009_int.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "6",
+          year: "2009",
+          hour: "1.950 h",
+        },
+        characteristics: [
+          "Motores com 1.650 h disponíveis após overhaul com peças originais Continental novas",
+          "4 magnetos, turbos e coxins dos motores novos",
+          "Discos e pastilhas de freio novos",
+          "Interior reformado em 2025, com ar-condicionado",
+          "1 piloto + 5 passageiros",
+          "Sem histórico de acidentes ou incidentes"
+        ],
+        itens: [
+          "Avidyne Entegra EX5000",
+          "2x Garmin GNS 430W",
+          "Áudio Garmin GMA 340",
+          "Piloto automático S-TEC 55X com GPSS",
+          "Radar meteorológico quadricolor com perfil vertical",
+          "Stormscope WX-500"
+        ],
+        options: [],
+      },
     ],
   },
   {
