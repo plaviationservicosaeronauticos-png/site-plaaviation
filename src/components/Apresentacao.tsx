@@ -8,7 +8,7 @@ import {
   animate,
   useMotionTemplate,
 } from "framer-motion";
-import { ArrowLeft, ChevronDown, FileText, MessageCircle } from "lucide-react";
+import { ArrowLeft, ChevronDown, FileText, MessageCircle, Volume2, VolumeX } from "lucide-react";
 import { categories } from "../data/aircraft";
 import Footer from "./Footer";
 
@@ -48,7 +48,7 @@ function Contador({ valor, sufixo, fixo }: { valor: number; sufixo?: string; fix
     if (!visto) return;
     if (fixo) { setV(valor); return; }
     const c = animate(0, valor, {
-      duration: 1.6,
+      duration: 1.1,
       ease: "easeOut",
       onUpdate: (x) => setV(Math.round(x)),
     });
@@ -78,6 +78,38 @@ export default function Apresentacao() {
     window.scrollTo(0, 0);
   }, [id]);
 
+  // Trilha de fundo: o navegador só deixa tocar som depois de um toque/clique.
+  const musica = useRef<HTMLAudioElement | null>(null);
+  const whoosh = useRef<HTMLAudioElement | null>(null);
+  const [som, setSom] = useState(false);
+  const somRef = useRef(false);
+  const ligarSom = (ligar: boolean) => {
+    if (!musica.current) {
+      musica.current = new Audio("/audio/trilha_pla_executivo.mp3");
+      musica.current.loop = true;
+      musica.current.volume = 0.45;
+      whoosh.current = new Audio("/audio/whoosh.mp3");
+      whoosh.current.volume = 0.5;
+    }
+    somRef.current = ligar;
+    setSom(ligar);
+    if (ligar) musica.current.play().catch(() => setSom(false));
+    else musica.current.pause();
+  };
+  useEffect(() => {
+    const primeiro = (e: Event) => {
+      if ((e.target as Element | null)?.closest?.("[data-som]")) return;
+      if (!musica.current) ligarSom(true);
+    };
+    window.addEventListener("pointerdown", primeiro);
+    window.addEventListener("keydown", primeiro);
+    return () => {
+      window.removeEventListener("pointerdown", primeiro);
+      window.removeEventListener("keydown", primeiro);
+      musica.current?.pause();
+    };
+  }, []);
+
   const heroRef = useRef<HTMLDivElement>(null);
   const janelaRef = useRef<HTMLDivElement>(null);
   const painelRef = useRef<HTMLDivElement>(null);
@@ -95,11 +127,27 @@ export default function Apresentacao() {
     target: janelaRef,
     offset: ["start start", "end end"],
   });
-  const raio = useTransform(pJanela, [0.05, 0.75], [11, 110]);
+  const raio = useTransform(pJanela, [0.02, 0.6], [11, 110]);
   const clip = useMotionTemplate`ellipse(${raio}% ${useTransform(raio, (r) => r * 1.35)}% at 50% 50%)`;
-  const molduraOp = useTransform(pJanela, [0.05, 0.22], [1, 0]);
+  const molduraOp = useTransform(pJanela, [0.02, 0.15], [1, 0]);
   const fundoEscala = useTransform(pJanela, [0, 0.75], [1, 1.25]);
-  const textoJanela = useTransform(pJanela, [0.55, 0.8], [0, 1]);
+  const textoJanela = useTransform(pJanela, [0.45, 0.65], [0, 1]);
+
+  const jaPassou = useRef(false);
+  useEffect(
+    () =>
+      pJanela.on("change", (v) => {
+        if (v > 0.03 && !jaPassou.current) {
+          jaPassou.current = true;
+          if (somRef.current && whoosh.current) {
+            whoosh.current.currentTime = 0;
+            whoosh.current.play().catch(() => {});
+          }
+        }
+        if (v < 0.01) jaPassou.current = false;
+      }),
+    [pJanela]
+  );
 
   const { scrollYProgress: pPainel } = useScroll({
     target: painelRef,
@@ -130,8 +178,20 @@ export default function Apresentacao() {
 
   return (
     <div className="bg-black text-white">
+      <button
+        data-som
+        onClick={(e) => {
+          e.stopPropagation();
+          ligarSom(!som);
+        }}
+        aria-label={som ? "Desligar som" : "Ligar som"}
+        className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 px-4 py-3 text-sm hover:bg-white/20"
+      >
+        {som ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}
+        <span className="hidden sm:inline">{som ? "Som ligado" : "Ligar som"}</span>
+      </button>
       {/* 1. Abertura: foto externa que aproxima com a rolagem */}
-      <section ref={heroRef} className="relative h-[220vh]">
+      <section ref={heroRef} className="relative h-[150vh]">
         <div className="sticky top-0 h-screen overflow-hidden">
           <motion.img
             src={externa}
@@ -169,7 +229,7 @@ export default function Apresentacao() {
               </span>
             )}
             <span className="mt-10 inline-flex items-center gap-2 text-white/60 text-sm">
-              <ChevronDown className="w-4 h-4 animate-bounce" /> Role para conhecer
+              <ChevronDown className="w-4 h-4 animate-bounce" /> Role para conhecer · toque para ouvir
             </span>
           </motion.div>
         </div>
@@ -185,7 +245,7 @@ export default function Apresentacao() {
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-15% 0px" }}
-              transition={{ duration: 0.7 }}
+              transition={{ duration: 0.45 }}
               className="border-t border-white/15 pt-6"
             >
               <div className="text-4xl sm:text-5xl md:text-7xl font-bold tabular-nums whitespace-nowrap">
@@ -199,7 +259,7 @@ export default function Apresentacao() {
 
       {/* 3. Interior: entra pela "janela" */}
       {interior && (
-        <section ref={janelaRef} className="relative h-[280vh]">
+        <section ref={janelaRef} className="relative h-[190vh]">
           <div className="sticky top-0 h-screen overflow-hidden">
             <motion.img
               src={externa}
@@ -263,7 +323,7 @@ export default function Apresentacao() {
                     initial={{ opacity: 0, x: 40 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, margin: "-10% 0px" }}
-                    transition={{ duration: 0.5, delay: i * 0.08 }}
+                    transition={{ duration: 0.35, delay: i * 0.04 }}
                     className="flex items-baseline gap-4 py-3 border-b border-white/10 text-lg md:text-xl"
                   >
                     <span className="text-red-500 text-sm tabular-nums">
@@ -289,7 +349,7 @@ export default function Apresentacao() {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.07 }}
+                transition={{ duration: 0.35, delay: i * 0.04 }}
                 className="rounded-2xl bg-white/[0.04] border border-white/10 p-7 text-lg leading-snug"
               >
                 {c}
