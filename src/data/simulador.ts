@@ -111,7 +111,7 @@ export const ESTOQUE: ItemEstoque[] = [
   { slug: 'baron-58-jaguar-2000', titulo: 'Baron 58 2000', modelo: 'baron-58', preco: 4500000, moeda: 'BRL', siteId: 120 },
   { slug: 'seneca-v-2011', titulo: 'Seneca V 2011', modelo: 'seneca-v', preco: 5300000, moeda: 'BRL', siteId: 122 },
   { slug: 'seneca-v-2009', titulo: 'Seneca V 2009', modelo: 'seneca-v', preco: 5150000, moeda: 'BRL', siteId: 131 },
-  { slug: 'seneca-v-2008', titulo: 'Seneca V 2008', modelo: 'seneca-v', preco: 4500000, moeda: 'BRL' },
+  { slug: 'seneca-v-2008', titulo: 'Seneca V 2008', modelo: 'seneca-v', preco: 4300000, moeda: 'BRL', siteId: 132 },
   { slug: 'seneca-v-2003-painel-convencional', titulo: 'Seneca V 2003', modelo: 'seneca-v', preco: 4000000, moeda: 'BRL' },
   { slug: 'seneca-v-2003-aspen', titulo: 'Seneca V 2003 (Aspen)', modelo: 'seneca-v', preco: 3500000, moeda: 'BRL' },
   { slug: 'seneca-v-2001', titulo: 'Seneca V 2001', modelo: 'seneca-v', preco: 3500000, moeda: 'BRL' },

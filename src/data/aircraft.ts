@@ -553,8 +553,9 @@ export const categories = [
         ],
         itens: [
           "PFD/MFD Avidyne",
-          "2x Garmin GNS 430",
+          "2x Garmin GNS 430W",
           "Transponder Garmin GTX 330",
+          "Piloto automático S-TEC 55X",
           "Piloto automático S-Tec Fifty Five X",
           "Áudio Garmin GMA 340",
           "ADF Bendix King KR 87",
@@ -1070,6 +1071,39 @@ export const categories = [
           "Piloto automático S-TEC 55X com GPSS",
           "Radar meteorológico quadricolor com perfil vertical",
           "Stormscope WX-500"
+        ],
+        options: [],
+      },
+      {
+        id: 132,
+        name: "Piper Seneca V 2008",
+        images: [
+          "/image/novos2/f_seneca_v_2008_ext.jpg",
+          "/image/novos2/f_seneca_v_2008_pan.jpg",
+          "/image/novos2/f_seneca_v_2008_int.jpg",
+        ],
+        price: "Valor sob consulta",
+        specs: {
+          passengers: "6",
+          year: "2008",
+          hour: "2.435 h",
+        },
+        characteristics: [
+          "Motores Continental TSIO-360-RB com 1.262 h disponíveis (TBO 1.800 h)",
+          "Hélices McCauley tripá com 494 h após revisão geral",
+          "Interior em couro, configuração club com mesa",
+          "1 piloto + 5 passageiros",
+          "Pintura e interior em bom estado de conservação"
+        ],
+        itens: [
+          "Avidyne Entegra EX5000 (PFD e MFD)",
+          "2x Garmin GNS 430W",
+          "Transponder Garmin GTX 330",
+          "Piloto automático S-TEC 55X",
+          "Áudio Garmin GMA 340",
+          "ADF King KR 87 e DME King KN 63",
+          "King IHAS 8000",
+          "Radar meteorológico RDR 2000"
         ],
         options: [],
       },
