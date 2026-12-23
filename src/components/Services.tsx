@@ -4,17 +4,25 @@ import {
   GraduationCap,
   ClipboardCheck,
   PlaneTakeoff,
-  Play
+  Play,
+  FileSignature
 } from 'lucide-react';
 import servicoImg from '/image/servico.jpg';
 import equipeImg from '/image/equipe.jpg';
 import despachanteImg from '/image/despachante.jpg';
 import docImg from '/image/doc.jpg';
 import treinamentoImg from '/image/treinamento.jpg';
+import preCompraImg from '/image/pre_compra.jpg';
 import Footer from './Footer';
 import { useState } from 'react';
 
 const services = [
+  {
+    icon: FileSignature,
+    title: 'Agenciamento, intermediação e transferência de propriedade',
+    description: 'Agenciamento e intermediação na compra e venda de aeronaves, do primeiro contato à entrega. Conduzimos a negociação, a conferência da documentação (CVA, situação no RAB/ANAC, cadernetas de célula, motor e hélice) e todo o processo de transferência de propriedade junto ao RAB, com segurança jurídica para comprador e vendedor.',
+    image: docImg,
+  },
   {
     icon: Users,
     title: 'Serviço de translado com pilotos profissionais',
@@ -23,15 +31,15 @@ const services = [
   },
   {
     icon: GraduationCap,
-    title: 'Treinamento de voo personalizado no modelo adquirido',
-    description: 'Programas de treinamento customizados para pilotos se familiarizarem com suas novas aeronaves.',
+    title: 'Treinamento na aeronave adquirida',
+    description: 'Treinamento de adaptação no modelo adquirido com instrutores parceiros qualificados: procedimentos normais e de emergência, sistemas da aeronave, aviônicos e piloto automático, para o novo proprietário voar com segurança desde o primeiro dia.',
     image: treinamentoImg,
   },
   {
     icon: ClipboardCheck,
-    title: 'Acompanhamento Técnico durante inspeções de pre-compra',
-    description: 'Suporte técnico especializado durante todo o processo de inspeção pré-compra de aeronaves.',
-    image: docImg,
+    title: 'Inspeção de pré-compra e acompanhamento técnico',
+    description: 'Acompanhamento técnico da inspeção de pré-compra em oficina homologada: análise das cadernetas e do histórico de manutenção, cumprimento de Diretrizes de Aeronavegabilidade e boletins de serviço, horas desde a revisão geral (TBO) de motor e hélice, inspeção de corrosão e estrutura, teste de compressão e conferência de aviônicos, com relatório das pendências antes do fechamento do negócio.',
+    image: preCompraImg,
   },
   {
     icon: PlaneTakeoff,
