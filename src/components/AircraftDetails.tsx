@@ -64,12 +64,20 @@ export default function AircraftDetails() {
             <span className="text-3xl font-bold text-green-600">
               {aircraft.price}
             </span>
+            <div className="flex flex-wrap gap-3">
+            <Link
+              to={`/apresentacao/${aircraft.id}`}
+              className="flex items-center gap-2 bg-black text-white px-6 py-3 rounded-lg hover:bg-neutral-800 transition-colors"
+            >
+              Ver apresentação
+            </Link>
             <button
               onClick={handleWhatsApp}
               className="flex items-center gap-2 bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition-colors"
             >
               Contatar via WhatsApp
             </button>
+            </div>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 mb-12">

@@ -13,6 +13,7 @@ import Admin from './components/Admin';
 import Services from './components/Services';
 import Simulador from './components/Simulador';
 import ContadorVisitas from './components/ContadorVisitas';
+import Apresentacao from './components/Apresentacao';
 
 export default function App() {
   return (
@@ -36,6 +37,7 @@ export default function App() {
           <Route path="/admin" element={<Admin />} />
           <Route path="/services" element={<Services />} />
           <Route path="/simulador" element={<Simulador />} />
+          <Route path="/apresentacao/:id" element={<Apresentacao />} />
         </Routes>
       </div>
     </Router>
