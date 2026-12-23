@@ -40,12 +40,13 @@ function numero(txt?: string) {
   return m ? Number(m[1].replace(/\./g, "")) : null;
 }
 
-function Contador({ valor, sufixo }: { valor: number; sufixo?: string }) {
+function Contador({ valor, sufixo, fixo }: { valor: number; sufixo?: string; fixo?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   const visto = useInView(ref, { once: true, margin: "-20% 0px" });
   const [v, setV] = useState(0);
   useEffect(() => {
     if (!visto) return;
+    if (fixo) { setV(valor); return; }
     const c = animate(0, valor, {
       duration: 1.6,
       ease: "easeOut",
@@ -55,7 +56,7 @@ function Contador({ valor, sufixo }: { valor: number; sufixo?: string }) {
   }, [visto, valor]);
   return (
     <span ref={ref}>
-      {valor >= 1900 && valor <= 2100 && !sufixo ? v : v.toLocaleString("pt-BR")}
+      {fixo ? valor : v.toLocaleString("pt-BR")}
       {sufixo}
     </span>
   );
@@ -121,11 +122,11 @@ export default function Apresentacao() {
     `https://wa.me/${WHATS}?text=${encodeURIComponent(t)}`;
 
   const numeros = [
-    ano && { valor: ano, rotulo: "Ano de fabricação" },
+    ano && { valor: ano, rotulo: "Ano de fabricação", fixo: true },
     horas && { valor: horas, sufixo: " h", rotulo: "Horas totais" },
     disp && { valor: disp, sufixo: " h", rotulo: "Disponíveis nos motores" },
     lugares && { valor: lugares, rotulo: "Lugares" },
-  ].filter(Boolean) as { valor: number; sufixo?: string; rotulo: string }[];
+  ].filter(Boolean) as { valor: number; sufixo?: string; rotulo: string; fixo?: boolean }[];
 
   return (
     <div className="bg-black text-white">
@@ -188,7 +189,7 @@ export default function Apresentacao() {
               className="border-t border-white/15 pt-6"
             >
               <div className="text-4xl sm:text-5xl md:text-7xl font-bold tabular-nums whitespace-nowrap">
-                <Contador valor={n.valor} sufixo={n.sufixo} />
+                <Contador valor={n.valor} sufixo={n.sufixo} fixo={n.fixo} />
               </div>
               <div className="mt-3 text-white/55 text-sm md:text-base">{n.rotulo}</div>
             </motion.div>
