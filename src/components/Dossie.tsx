@@ -92,7 +92,7 @@ export default function Dossie() {
   const vTexto = { ok: 'Sem alertas no registro público', atencao: 'Pontos de atenção antes de seguir', alerta: 'Não recomendada sem revisão' }[veredito];
   const vBorda = { ok: 'border-emerald-500', atencao: 'border-amber-500', alerta: 'border-[#A62116]' }[veredito];
   const fmtMarca = marca.length === 5 ? `${marca.slice(0, 2)}-${marca.slice(2)}` : marca;
-  const msg = encodeURIComponent(`Olá! Consultei a matrícula ${fmtMarca} no Dossiê P.L.A e quero falar sobre a inspeção de pré-compra.`);
+  const msg = encodeURIComponent(`Olá! Consultei a matrícula ${fmtMarca} no Dossiê P.L.A e quero falar sobre o acompanhamento técnico da pré-compra.`);
 
   return (
     <div className="min-h-screen bg-black">
@@ -178,7 +178,7 @@ export default function Dossie() {
                 <div className="bg-black text-white rounded-xl p-6 mb-6 print:hidden">
                   <div className="flex items-start gap-3 mb-4">
                     <ShieldCheck className="w-6 h-6 text-[#e05a4a] shrink-0" />
-                    <p>O registro público é só o começo. Na <b>inspeção de pré-compra</b> a P.L.A confere cadernetas, diretrizes, horas de motor e hélice, corrosão e aviônicos, e cuida da transferência no RAB.</p>
+                    <p>O registro público é só o começo. A P.L.A faz o <b>acompanhamento técnico da inspeção de pré-compra</b>, ao lado da oficina homologada: cadernetas, diretrizes, horas de motor e hélice, corrosão e aviônicos. E cuida da transferência no RAB.</p>
                   </div>
                   <div className="flex flex-col sm:flex-row gap-3">
                     <a href={`https://wa.me/${WHATS}?text=${msg}`} target="_blank" rel="noopener noreferrer" className="flex-1 rounded-full bg-[#25B45A] hover:bg-[#1f9a4d] py-3 px-6 font-bold flex items-center justify-center gap-2"><MessageCircle className="w-5 h-5" /> Falar sobre a pré-compra</a>

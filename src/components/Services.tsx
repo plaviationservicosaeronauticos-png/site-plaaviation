@@ -128,7 +128,7 @@ export default function Services() {
           <div className="grid md:grid-cols-3 gap-8 mb-12">
             {[
               { icon: BadgeCheck, t: 'Transparência e preço justo', d: 'Valores claros do início ao fim, sem sobrepreço escondido na intermediação.' },
-              { icon: ShieldCheck, t: 'Segurança e credibilidade', d: 'Documentação conferida, inspeção de pré-compra e transferência no RAB conduzidas com rigor técnico.' },
+              { icon: ShieldCheck, t: 'Segurança e credibilidade', d: 'Documentação conferida, acompanhamento técnico da inspeção de pré-compra e transferência no RAB conduzidos com rigor técnico.' },
               { icon: Headset, t: 'Atendimento do início à entrega', d: 'Uma equipe acompanhando cada etapa, para quem compra e para quem vende.' },
             ].map((x) => (
               <div key={x.t} className="text-center p-6">
@@ -152,7 +152,7 @@ export default function Services() {
         <div className="container mx-auto px-6">
           <h2 className="text-4xl font-bold text-center mb-12">Como funciona a compra</h2>
           <ol className="grid sm:grid-cols-2 lg:grid-cols-6 gap-6">
-            {['Você nos conta a sua missão', 'Selecionamos as aeronaves', 'Inspeção de pré-compra', 'Negociação e contrato', 'Transferência no RAB', 'Entrega e treinamento'].map((t, i) => (
+            {['Você nos conta a sua missão', 'Selecionamos as aeronaves', 'Acompanhamento técnico da pré-compra', 'Negociação e contrato', 'Transferência no RAB', 'Entrega e treinamento'].map((t, i) => (
               <li key={t} className="border border-white/15 rounded-2xl p-6">
                 <span className="text-[#e05a4a] text-3xl font-bold">{String(i + 1).padStart(2, '0')}</span>
                 <p className="mt-3 font-semibold">{t}</p>
