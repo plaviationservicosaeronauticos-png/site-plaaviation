@@ -102,7 +102,7 @@ export default function Dossie() {
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl md:text-6xl font-bold mb-4">Dossiê P.L.A</motion.h1>
           <p className="text-lg text-gray-300 mb-10 print:hidden">Antes de gastar com a pré-compra, consulte. Digite a matrícula e veja os sinais de alerta do registro público da aeronave.</p>
           <form onSubmit={(e) => { e.preventDefault(); consultar(entrada); }} className="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto print:hidden">
-            <input value={entrada} onChange={(e) => setEntrada(e.target.value)} placeholder="Ex.: PR-ABC" aria-label="Matrícula da aeronave"
+            <input value={entrada} onChange={(e) => setEntrada(e.target.value)} placeholder="Digite a matrícula" aria-label="Matrícula da aeronave"
               className="flex-1 rounded-full px-6 py-4 text-black text-lg font-semibold tracking-wider uppercase outline-none focus:ring-4 focus:ring-[#A62116]/40" />
             <button type="submit" className="rounded-full px-8 py-4 bg-[#A62116] hover:bg-[#8a1b12] font-bold flex items-center justify-center gap-2 transition-colors">
               <Search className="w-5 h-5" /> Montar dossiê
