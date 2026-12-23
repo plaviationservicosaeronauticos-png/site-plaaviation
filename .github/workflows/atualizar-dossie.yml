@@ -1,0 +1,18 @@
+name: Atualizar Dossiê (RAB ANAC)
+on:
+  schedule:
+    - cron: '17 9 * * 1'   # toda segunda, 06h17 de Brasília
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/gerar_dossie_rab.py
+      - run: |
+          git config user.name "dossie-bot"
+          git config user.email "dossie-bot@users.noreply.github.com"
+          git add public/dossie
+          git diff --cached --quiet || (git commit -m "Dossiê: dados do RAB atualizados" && git push)

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plane, ChevronDown, HeaterIcon as Helicopter, Wrench, Calculator, Menu, X } from 'lucide-react';
+import { Plane, ChevronDown, HeaterIcon as Helicopter, Wrench, Calculator, Menu, X, FileSearch } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { categories } from '../data/aircraft';
 
@@ -121,6 +121,13 @@ export default function Navbar() {
               <Calculator className="w-5 h-5" />
               <span>Simulador</span>
             </Link>
+            <Link
+              to="/dossie"
+              className="flex items-center gap-2 text-white hover:text-gray-300 transition-colors"
+            >
+              <FileSearch className="w-5 h-5" />
+              <span>Dossiê</span>
+            </Link>
             <NavLink href="/#about">Sobre</NavLink>
             <NavLink href="/#contact">Contato</NavLink>
           </div>
@@ -157,6 +164,7 @@ export default function Navbar() {
                 ))}
                 <div className="border-t border-white/10 my-2" />
                 <Link to="/services" onClick={() => setMobileOpen(false)} className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10"><Wrench className="w-5 h-5" />Serviços</Link>
+                <Link to="/dossie" onClick={() => setMobileOpen(false)} className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10"><FileSearch className="w-5 h-5" />Consultar aeronave</Link>
                 <a href="/#about" onClick={() => setMobileOpen(false)} className="px-3 py-2 rounded-lg hover:bg-white/10">Sobre</a>
                 <a href="/#contact" onClick={() => setMobileOpen(false)} className="px-3 py-2 rounded-lg hover:bg-white/10">Contato</a>
               </div>

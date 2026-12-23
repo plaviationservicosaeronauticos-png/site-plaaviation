@@ -5,7 +5,11 @@ import {
   ClipboardCheck,
   PlaneTakeoff,
   Play,
-  FileSignature
+  FileSignature,
+  BadgeCheck,
+  ShieldCheck,
+  Headset,
+  FileSearch
 } from 'lucide-react';
 import servicoImg from '/image/servico.jpg';
 import equipeImg from '/image/equipe.jpg';
@@ -15,6 +19,7 @@ import treinamentoImg from '/image/treinamento.jpg';
 import preCompraImg from '/image/pre_compra.jpg';
 import Footer from './Footer';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 const services = [
   {
@@ -113,6 +118,51 @@ export default function Services() {
                 </div>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Por que a P.L.A */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-6">
+          <h2 className="text-4xl font-bold text-center mb-12">Por que a P.L.A</h2>
+          <div className="grid md:grid-cols-3 gap-8 mb-12">
+            {[
+              { icon: BadgeCheck, t: 'Transparência e preço justo', d: 'Valores claros do início ao fim, sem sobrepreço escondido na intermediação.' },
+              { icon: ShieldCheck, t: 'Segurança e credibilidade', d: 'Documentação conferida, acompanhamento técnico da inspeção de pré-compra e transferência no RAB conduzidos com rigor técnico.' },
+              { icon: Headset, t: 'Atendimento do início à entrega', d: 'Uma equipe acompanhando cada etapa, para quem compra e para quem vende.' },
+            ].map((x) => (
+              <div key={x.t} className="text-center p-6">
+                <div className="w-16 h-16 bg-black rounded-2xl flex items-center justify-center mx-auto mb-4">
+                  <x.icon className="w-8 h-8 text-[#A62116]" />
+                </div>
+                <h3 className="text-xl font-bold mb-2">{x.t}</h3>
+                <p className="text-gray-600">{x.d}</p>
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="https://wa.me/5519999737700?text=Ol%C3%A1!%20Quero%20comprar%20uma%20aeronave." target="_blank" rel="noopener noreferrer" className="rounded-full bg-black text-white px-8 py-4 font-bold text-center hover:bg-gray-800">Quero comprar</a>
+            <a href="https://wa.me/5519999737700?text=Ol%C3%A1!%20Quero%20vender%20minha%20aeronave." target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#A62116] text-white px-8 py-4 font-bold text-center hover:bg-[#8a1b12]">Quero vender</a>
+          </div>
+        </div>
+      </section>
+
+      {/* Como funciona */}
+      <section className="py-20 bg-black text-white">
+        <div className="container mx-auto px-6">
+          <h2 className="text-4xl font-bold text-center mb-12">Como funciona a compra</h2>
+          <ol className="grid sm:grid-cols-2 lg:grid-cols-6 gap-6">
+            {['Você nos conta a sua missão', 'Selecionamos as aeronaves', 'Acompanhamento técnico da pré-compra', 'Negociação e contrato', 'Transferência no RAB', 'Entrega e treinamento'].map((t, i) => (
+              <li key={t} className="border border-white/15 rounded-2xl p-6">
+                <span className="text-[#e05a4a] text-3xl font-bold">{String(i + 1).padStart(2, '0')}</span>
+                <p className="mt-3 font-semibold">{t}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-12 text-center">
+            <p className="text-gray-300 mb-4">Antes da pré-compra, consulte grátis o registro público da aeronave.</p>
+            <Link to="/dossie" className="inline-flex items-center gap-2 rounded-full bg-white text-black px-8 py-4 font-bold hover:bg-gray-200"><FileSearch className="w-5 h-5" /> Abrir o Dossiê P.L.A</Link>
           </div>
         </div>
       </section>
