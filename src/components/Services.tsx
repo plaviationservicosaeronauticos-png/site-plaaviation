@@ -43,7 +43,8 @@ const services = [
   {
     icon: ClipboardCheck,
     title: 'Acompanhamento técnico da inspeção de pré-compra',
-    description: 'Acompanhamos tecnicamente, ao lado do comprador, a inspeção de pré-compra feita por oficina homologada: análise das cadernetas e do histórico de manutenção, verificação do cumprimento de Diretrizes de Aeronavegabilidade e boletins de serviço, horas desde a revisão geral (TBO) de motor e hélice, acompanhamento do teste de compressão e das verificações de corrosão, estrutura e aviônicos, com relatório das pendências antes do fechamento do negócio.',
+    description: 'Acompanhamos de perto toda a inspeção de pré-compra feita pela oficina homologada, para garantir que a avaliação seja justa: que não sejam cobrados serviços ou peças desnecessários e que os problemas reais sejam apontados com clareza. Assim protegemos o comprador e também o vendedor, e o negócio fecha com transparência para os dois lados.',
+
     image: preCompraImg,
   },
   {
